@@ -1,0 +1,365 @@
+/*
+ * FRAME WORKS — design tokens
+ * Source: Figma "Landing" → variables (Primitives, Tokens, Typography, Spacing)
+ * and local text styles. Names mirror the WEB code syntax set in Figma.
+ * Do not hardcode colours, spacing or type values in components — use these.
+ */
+
+:root {
+  /* ── Primitives (palette 03 "Black Shelves") ─────────────────────────── */
+  --color-cream-wall: #ede3d4;
+  --color-warm-beige: #c9ae8c;
+  --color-brass: #b5874f;
+  --color-golden-light: #f0c27e;
+  --color-graphite: #2b2520;
+  --color-ink: #0e0c0a;
+
+  /* ── Semantic colour tokens ──────────────────────────────────────────── */
+  --color-bg-primary: var(--color-cream-wall);
+  --color-bg-surface: var(--color-warm-beige);
+  --color-bg-inverse: var(--color-graphite);
+  --color-bg-deep: var(--color-ink);
+
+  --color-text-primary: var(--color-ink);
+  --color-text-secondary: var(--color-graphite);
+  --color-text-inverse: var(--color-cream-wall);
+  --color-text-accent: var(--color-golden-light);
+
+  --color-accent-default: var(--color-brass);
+  --color-accent-hover: var(--color-golden-light);
+  --color-accent-on-accent: var(--color-ink);
+
+  --color-border-default: var(--color-warm-beige);
+  --color-border-inverse: var(--color-graphite);
+
+  /* ── Font families ───────────────────────────────────────────────────── */
+  --font-heading: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body: 'Syne', 'Helvetica Neue', Arial, sans-serif;
+  --font-script: 'Pinyon Script', cursive;
+
+  /* ── Spacing (px scale from Figma) ───────────────────────────────────── */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-120: 120px;
+
+  /* ── Radius (sharp corners across the whole project) ─────────────────── */
+  --radius-none: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-full: 0;
+
+  /* ── Text styles ─────────────────────────────────────────────────────── */
+  /* Display/XL — Cormorant Garamond SemiBold 120 / 100% / -2% */
+  --text-display-xl-family: var(--font-heading);
+  --text-display-xl-weight: 600;
+  --text-display-xl-size: 120px;
+  --text-display-xl-line-height: 1;
+  --text-display-xl-letter-spacing: -0.02em;
+
+  /* Display/Fluid — Display/XL that scales with the width of its container.
+   * Figma Hero: 128px in 1344 (9.524cqi); enlarged so the title spans the intro row edge to edge
+   * (1256 of 1344). Needs a parent with `container-type: inline-size`. */
+  --text-display-fluid-size: 10.54cqi;
+
+  /* Display/Mobile — Hero title on mobile (Figma 244:128): Cormorant SemiBold / 90% / -2%,
+   * two lines; "THE FRAME" spans the content edge to edge */
+  --text-display-mobile-size: 19cqi;
+  --text-display-mobile-line-height: 0.9;
+
+  /* Heading/H1 —Cormorant Garamond SemiBold 80 / 105% / -1.5% */
+  --text-h1-family: var(--font-heading);
+  --text-h1-weight: 600;
+  --text-h1-size: 80px;
+  --text-h1-line-height: 1.05;
+  --text-h1-letter-spacing: -0.015em;
+
+  /* Heading/H2 — Cormorant Garamond SemiBold 56 / 110% / -1% */
+  --text-h2-family: var(--font-heading);
+  --text-h2-weight: 600;
+  --text-h2-size: 56px;
+  --text-h2-line-height: 1.1;
+  --text-h2-letter-spacing: -0.01em;
+
+  /* Heading/H2 Accent — Cormorant Garamond SemiBold Italic 56 / 110% / -1% */
+  --text-h2-accent-family: var(--font-heading);
+  --text-h2-accent-weight: 600;
+  --text-h2-accent-style: italic;
+  --text-h2-accent-size: 56px;
+  --text-h2-accent-line-height: 1.1;
+  --text-h2-accent-letter-spacing: -0.01em;
+
+  /* Heading/H3 — Cormorant Garamond SemiBold 36 / 115% / -0.5% */
+  --text-h3-family: var(--font-heading);
+  --text-h3-weight: 600;
+  --text-h3-size: 36px;
+  --text-stat-label-fluid: 23cqw; /* Stat Card label: "Experience" fits the narrow card at 769–860 */
+  --text-h3-line-height: 1.15;
+  --text-h3-letter-spacing: -0.005em;
+
+  /* Number/Stat — Syne Bold 64 / 100% / -2% */
+  --text-number-stat-family: var(--font-body);
+  --text-number-stat-weight: 700;
+  --text-number-stat-size: 64px;
+  --text-number-stat-line-height: 1;
+  --text-number-stat-letter-spacing: -0.02em;
+
+  /* Number/Display — Number/Stat (Syne Bold, line height 100%) at the size of the
+   * Stat Card number in Figma: 144 on desktop, 96 on mobile, letter spacing -4%.
+   * The number is cropped by a box 112 / 144 ≈ 0.78em high and pushed down 4 / 144 ≈ 0.03em. */
+  --text-number-display-size: 144px;
+  --text-number-display-size-mobile: 96px;
+  --text-number-display-letter-spacing: -0.04em;
+  --text-number-display-crop: 0.78em;
+  --text-number-display-offset: 0.03em;
+  --text-number-display-low: 0.15em; /* how much the tall oldstyle 8 is lowered */
+  /* In narrow cards (tablet) the widest number "350+" (≈ 2.5em) must fit the card:
+   * 38% of the card's content width */
+  --text-number-display-fluid: 38cqi;
+
+  /* Service title — Service Row display title (no text style in Figma):
+   * Syne SemiBold 73 on desktop / 42 on mobile, line height 90%, letter spacing -3% */
+  --text-service-title-family: var(--font-body);
+  --text-service-title-weight: 600;
+  --text-service-title-size: 73px;
+  --text-service-title-size-mobile: 42px;
+  /* below 390 the longest word "PHOTOGRAPHY" (≈ 8.1em) must fit inside the 20 gutters */
+  --text-service-title-size-fluid-mobile: calc((100cqw - 40px) / 8.1);
+  --text-service-title-line-height: 0.9;
+  --text-service-title-letter-spacing: -0.03em;
+
+  /* Price — Service Row price (no text style in Figma): Cormorant SemiBold 20 / 120% */
+  --text-price-family: var(--font-heading);
+  --text-price-weight: 600;
+  --text-price-size: 20px;
+  --text-price-line-height: 1.2;
+
+  /* Wordmark — big "FRAME WORKS" over the Advantages bento (no text style in Figma):
+   * Syne SemiBold 104 on desktop / 74 on mobile, line height 73%, letter spacing -3% */
+  --text-wordmark-family: var(--font-body);
+  --text-wordmark-weight: 600;
+  --text-wordmark-size: 104px;
+  --text-wordmark-size-mobile: 74px;
+  --text-wordmark-size-fluid-tablet: 10.2cqw; /* the centre column is narrow at 769–900 */
+  --text-wordmark-line-height: 0.73;
+  --text-wordmark-letter-spacing: -0.03em;
+
+  /* Headline — big "BOOK A SHOOT" in Contact (no text style in Figma):
+   * Syne SemiBold 120 on desktop / 75 on mobile, line height 86%, letter spacing -2% */
+  --text-headline-family: var(--font-body);
+  --text-headline-weight: 600;
+  --text-headline-size: 120px;
+  --text-headline-size-mobile: 75px;
+  /* below 390 "A SHOOT" (≈ 4.65em) must fit inside the 20 gutters */
+  --text-headline-size-fluid-mobile: calc((100cqw - 40px) / 4.65);
+  --text-headline-line-height: 0.86;
+  --text-headline-letter-spacing: -0.02em;
+
+  /* Phone — Contact phone number (no text style in Figma): Cormorant SemiBold 28 / 115% / -0.5% */
+  --text-phone-family: var(--font-heading);
+  --text-phone-weight: 600;
+  --text-phone-size: 28px;
+  --text-phone-line-height: 1.15;
+  --text-phone-letter-spacing: -0.005em;
+
+  /* Logo — oversized "FRAME WORKS" in the Footer (no text style in Figma):
+   * Cormorant SemiBold 172 on desktop (one line, line height 100%) /
+   * 89 on mobile (two lines, line height 90%), letter spacing -2% */
+  --text-logo-family: var(--font-heading);
+  --text-logo-weight: 600;
+  --text-logo-size: 172px;
+  --text-logo-size-mobile: 89px;
+  --text-logo-line-height: 1;
+  --text-logo-line-height-mobile: 0.9;
+  --text-logo-letter-spacing: -0.02em;
+  /* Narrower than ~1440 the logo shrinks with the screen so it always fits:
+   * desktop one line ≈ 6.84em + 96 frame padding inside 80 gutters → (100cqw − 256px) / 6.84;
+   * mobile "WORKS" ≈ 3.4em + 40 frame padding inside 20 gutters → (100cqw − 80px) / 3.4 */
+  --text-logo-size-fluid: calc((100cqw - 256px) / 6.84);
+  --text-logo-size-fluid-mobile: calc((100cqw - 80px) / 3.4);
+
+  /* Brand caps — "THE FRAME WORKS" in the mobile popup bar (no text style in Figma):
+   * Label/Caps set in Cormorant SemiBold — 13 / 120% / 8% / uppercase */
+  --text-brand-caps-family: var(--font-heading);
+
+  /* Menu link — full-screen menu links (no text style in Figma): Syne SemiBold 56 / 110% / -1% */
+  --text-menu-link-family: var(--font-body);
+  --text-menu-link-weight: 600;
+  --text-menu-link-size: 56px;
+  --text-menu-link-line-height: 1.1;
+  --text-menu-link-letter-spacing: -0.01em;
+
+  /* Body/Large — Syne Regular 20 / 150% */
+  --text-body-lg-family: var(--font-body);
+  --text-body-lg-weight: 400;
+  --text-body-lg-size: 20px;
+  --text-body-lg-line-height: 1.5;
+  --text-body-lg-letter-spacing: 0;
+
+  /* Body/Default — Syne Regular 16 / 160% */
+  --text-body-family: var(--font-body);
+  --text-body-weight: 400;
+  --text-body-size: 16px;
+  --text-body-line-height: 1.6;
+  --text-body-letter-spacing: 0;
+
+  /* Body/Small — Syne Regular 14 / 150% */
+  --text-body-sm-family: var(--font-body);
+  --text-body-sm-weight: 400;
+  --text-body-sm-size: 14px;
+  --text-body-sm-line-height: 1.5;
+  --text-body-sm-letter-spacing: 0;
+
+  /* Label/Caps — Syne SemiBold 13 / 120% / 8% / UPPERCASE */
+  --text-label-caps-family: var(--font-body);
+  --text-label-caps-weight: 600;
+  --text-label-caps-size: 13px;
+  --text-label-caps-line-height: 1.2;
+  --text-label-caps-letter-spacing: 0.08em;
+  --text-label-caps-transform: uppercase;
+  /* Label/Caps with loose leading — Hero intro row in Figma (line height 235%) */
+  --text-label-caps-loose-line-height: 2.35;
+
+  /* UI/Button — Syne SemiBold 15 / 100% / 2% */
+  --text-button-family: var(--font-body);
+  --text-button-weight: 600;
+  --text-button-size: 15px;
+  --text-button-line-height: 1;
+  --text-button-letter-spacing: 0.02em;
+
+  /* UI/Nav — Syne Medium 15 / 100% */
+  --text-nav-family: var(--font-body);
+  --text-nav-weight: 500;
+  --text-nav-size: 15px;
+  --text-nav-line-height: 1;
+  --text-nav-letter-spacing: 0;
+
+  /* Script/Accent — Pinyon Script Regular 56 / 110% */
+  --text-script-family: var(--font-script);
+  --text-script-weight: 400;
+  --text-script-size: 56px;
+  --text-script-line-height: 1.1;
+  --text-script-letter-spacing: 0;
+
+  /* ── Layout ──────────────────────────────────────────────────────────── */
+  --layout-max-width: 1440px;
+  /* Wider than 1440: the layout stays 1440 wide and centred — backgrounds and edge photos
+   * still run to the screen edges, but everything that sits on the gutter moves in by
+   * --layout-edge. 100cqw = page width (body is the size container, see global.css). */
+  --layout-edge: max(0px, (100cqw - var(--layout-max-width)) / 2);
+  --layout-gutter: calc(var(--space-80) + var(--layout-edge));
+  --layout-gutter-mobile: 20px;
+  /* Hero height (Figma "Hero — Editorial": fixed 1080, width fills the screen) */
+  --layout-hero-height: 1080px;
+  /* Mobile top bar is 56 high (Figma Top Bar, Breakpoint=Mobile) */
+  --layout-top-bar-height-mobile: 56px;
+  /* Mobile hero fills the phone screen (Figma 390 × 844), but never shorter than 640 */
+  --layout-hero-height-mobile: max(640px, 100svh);
+  /* Hero intro text column (Figma "Intro", fixed width) */
+  --layout-hero-intro-width: 314px;
+  /* Facts (About the studio): dark title column, fixed 400 wide (Figma "Facts Title") */
+  --layout-facts-title-width: 400px;
+  /* Services: Service Row columns (Figma "Details" 240, description 180, "Images" 360)
+   * and photo slots (176 × 224 on desktop, 240 high on mobile) */
+  --layout-service-details-width: 240px;
+  --layout-service-description-width: 180px;
+  --layout-service-images-width: 360px;
+  --layout-service-image-width: 176px;
+  --layout-service-image-height: 224px;
+  --layout-service-image-height-mobile: 240px;
+  /* Portfolio: section 960 high on desktop, intro column 384 wide;
+   * fixed card heights (desktop / mobile): team card 420 / 260, feature card 620 / 420,
+   * every other mobile card 260 */
+  --layout-portfolio-height: 960px;
+  --layout-portfolio-intro-width: 384px;
+  --layout-project-card-height-mobile: 260px;
+  --layout-project-card-tall: 420px;
+  --layout-project-card-feature: 620px;
+  /* Advantages bento (desktop / mobile): height 720, left column 368, right photo 416;
+   * studio photo 280 / 240, image row 300 / 200, behind-the-scenes photo — / 440.
+   * The wordmark sits over the image row: top 228 / 137, and the content panel keeps
+   * room for it with a top padding of 136 / 70 */
+  --layout-bento-height: 720px;
+  --layout-bento-left-width: 368px;
+  --layout-bento-right-width: 416px;
+  --layout-bento-studio-height: 280px;
+  --layout-bento-studio-height-mobile: 240px;
+  --layout-bento-image-row-height: 300px;
+  --layout-bento-image-row-height-mobile: 200px;
+  --layout-bento-tall-photo-height-mobile: 440px;
+  --layout-bento-wordmark-top: 228px;
+  --layout-bento-wordmark-top-mobile: 137px;
+  --layout-bento-panel-top: 136px;
+  --layout-bento-panel-top-mobile: 70px;
+  /* Contact: form column 480, description 702 wide; square photos in the strip 200 / 160,
+   * the first one starts off-screen at -160 / -142 so only its edge shows */
+  --layout-contact-form-width: 480px;
+  --layout-contact-description-width: 702px;
+  --layout-contact-photo-size: 200px;
+  --layout-contact-photo-size-mobile: 160px;
+  --layout-contact-strip-width: 680px;
+  --layout-contact-strip-fade: 80px;
+  /* Footer: padding inside the viewfinder frame around the logo (top / sides / bottom),
+   * desktop 28 / 48 / 20, mobile 20 / 20 / 14 */
+  --layout-footer-logo-padding: 28px 48px 20px;
+  --layout-footer-logo-padding-mobile: 20px 20px 14px;
+  /* Privacy page: intro + contents column 400, section heading column 280 (desktop) */
+  --layout-privacy-aside-width: 400px;
+  --layout-privacy-head-width: 280px;
+  /* 404: the code "404" — Syne SemiBold 280 / 140, line height 86%, letter spacing -3%;
+   * viewfinder frame padding (top / sides / bottom) 40 / 48 / 16 and 24 / 24 / 12 */
+  --text-error-code-size: 280px;
+  --text-error-code-size-mobile: 140px;
+  --layout-error-frame-padding: 40px 48px 16px;
+  --layout-error-frame-padding-mobile: 24px 24px 12px;
+  --layout-error-description-width: 480px;
+  /* Popup (booking / thank you): dialog 640 wide on desktop; on mobile it fills the screen,
+   * with a close button area of 112 × 56 in the top bar */
+  --layout-popup-width: 640px;
+  --layout-popup-close-width-mobile: 112px;
+  --layout-popup-close-height-mobile: 56px;
+
+  /* Hero focus effect (see tools/hero-focus.mjs). The window is 1064 of the 2400 × 1792 photo
+   * and starts 490 from its top; it ends between the title and the button */
+  --hero-photo-ratio: 2400 / 1792;
+  --hero-focus-width: 1064 / 1792;
+  --hero-focus-shift: 0.5 - 490 / 1792;
+  --hero-focus-max-width: 640px;
+  --hero-focus-bottom: 158px;
+  --hero-focus-bottom-tablet: 500px;
+  --hero-focus-bottom-mobile: 110px;
+  --hero-focus-min-top: 112px;
+  --hero-focus-line: 1px;
+  --hero-grain-opacity: 0.35;
+
+  /* Stat Card hover: how far the number rises (in its own em) to show in full */
+  --stat-rise: 0.26em;
+  --stat-rise-duration: 0.5s;
+  --stat-rise-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* List Item (What you get) */
+  --list-item-muted-opacity: 0.4;
+  --list-item-hover-duration: 0.3s;
+
+  /* Project Card hover */
+  --project-hover-duration: 0.3s;
+
+  /* "Book a shoot" button: outline closes, then the fill */
+  --button-line: 2px;
+  --button-corner: 8px;
+  --button-line-duration: 0.3s;
+  --button-fill-duration: 0.4s;
+
+  /* Menu link underline (hover) */
+  --underline-thickness: 2px;
+  --underline-duration: 0.4s;
+  --underline-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+}

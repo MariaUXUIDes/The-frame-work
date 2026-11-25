@@ -1,0 +1,86 @@
+---
+/*
+ * Services — "How we can help" section (Figma: desktop 125:59, mobile 244:198)
+ * Head: Section Title on the left, big number on the right (stacked on mobile).
+ * List: Service Rows separated by thin lines, closed by a bottom line.
+ * Content: src/data/services.ts
+ */
+import { services } from '../../data/services';
+import SectionTitle from '../SectionTitle.astro';
+import ServiceRow from '../ServiceRow.astro';
+---
+
+<section class="services" id={services.id} aria-labelledby="services-title">
+  <div class="services__head">
+    <SectionTitle
+      id="services-title"
+      eyebrow={services.eyebrow}
+      title={services.title}
+      accent={services.accent}
+    />
+    <div class="services__number" data-reveal>
+      {/* role + label: screen readers get the final figure, not the running one */}
+      <p class="services__number-value text-number-stat" role="img" aria-label={services.bigNumber.value} data-counter={services.bigNumber.count}>{services.bigNumber.value}</p>
+      <p class="services__number-caption text-body-sm">{services.bigNumber.caption}</p>
+    </div>
+  </div>
+
+  <div class="services__list" data-reveal-group>
+    {services.items.map((item) => <ServiceRow {...item} bookLabel={services.bookLabel} />)}
+  </div>
+</section>
+
+<style>
+  .services {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-64);
+    padding: var(--space-120) var(--layout-gutter);
+    background: var(--color-bg-primary);
+  }
+
+  .services__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-24);
+  }
+
+  .services__number {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-8);
+    white-space: nowrap;
+  }
+  .services__number-value {
+    /* tabular: digits keep their width while the counter runs */
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--color-text-primary);
+  }
+  .services__number-caption {
+    color: var(--color-text-secondary);
+  }
+
+  .services__list {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--color-border-default);
+  }
+
+  /* ── Mobile (Figma "Landing — Mobile", 390) ── */
+  @media (max-width: 768px) {
+    .services {
+      gap: var(--space-40);
+      padding: var(--space-64) var(--layout-gutter-mobile);
+    }
+    .services__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+    }
+    .services__number {
+      align-items: flex-start;
+    }
+  }
+</style>

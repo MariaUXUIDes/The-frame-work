@@ -1,0 +1,262 @@
+---
+/*
+ * Advantages — "Why clients choose us" section (Figma: desktop 176:397, mobile 244:279)
+ * Head: Section Title (dark theme). Bento, 720 high, three columns 8px apart:
+ *   Left (368): "What you get" list + studio photo 280
+ *   Center: two photos (300) + dark content panel; the big "FRAME WORKS" wordmark
+ *           lies over the bottom of the photos and the top of the panel
+ *   Right (416): tall behind-the-scenes photo
+ * Tablet (769–1200): the tall photo moves under the first two columns.
+ * Mobile (≤ 768px): one column.
+ * Content: src/data/advantages.ts
+ */
+import { Image } from 'astro:assets';
+import { advantages } from '../../data/advantages';
+import SectionTitle from '../SectionTitle.astro';
+import ListItem from '../ListItem.astro';
+import Button from '../Button.astro';
+
+const { images } = advantages;
+const photoWidths = [400, 800, 1200];
+---
+
+<section class="advantages" id={advantages.id} aria-labelledby="advantages-title">
+  <div class="advantages__head">
+    <SectionTitle
+      id="advantages-title"
+      theme="dark"
+      eyebrow={advantages.eyebrow}
+      title={advantages.title}
+      accent={advantages.accent}
+    />
+  </div>
+
+  <div class="bento" data-reveal-group>
+    <div class="bento__column bento__column--left">
+      <div class="bento__list-tile" data-reveal-item>
+        <p class="bento__list-title text-label-caps">{advantages.listTitle}</p>
+        <ul class="bento__list">
+          {advantages.list.map((label, i) => <ListItem label={label} state={i === 0 ? 'active' : 'muted'} />)}
+        </ul>
+      </div>
+      <Image
+        class="bento__photo bento__photo--studio" data-reveal-item
+        src={images.studio.src}
+        alt={images.studio.alt}
+        widths={photoWidths}
+        sizes="(max-width: 768px) 100vw, (min-width: 1441px) calc(368px + (100vw - 1440px) / 2), 368px"
+        style={`--photo-position: ${images.studio.position}; --photo-position-mobile: ${images.studio.positionMobile}`}
+      />
+    </div>
+
+    <div class="bento__column bento__column--center">
+      <div class="bento__image-row">
+        <Image class="bento__photo" data-reveal-item src={images.set.src} alt={images.set.alt} widths={photoWidths} sizes="(max-width: 768px) 50vw, 25vw" />
+        <Image class="bento__photo" data-reveal-item src={images.product.src} alt={images.product.alt} widths={photoWidths} sizes="(max-width: 768px) 50vw, 25vw" />
+      </div>
+      <div class="bento__panel" data-reveal-item>
+        <div class="bento__texts text-body-sm">
+          {advantages.texts.map((text) => <p>{text}</p>)}
+        </div>
+        <Button label={advantages.cta} variant="inverse" fillOnHover aria-haspopup="dialog" aria-controls="booking" data-booking-open />
+      </div>
+      <p class="bento__wordmark" data-reveal-item aria-hidden="true">
+        {advantages.wordmark.map((line) => <span>{line}</span>)}
+      </p>
+    </div>
+
+    <Image
+      class="bento__photo bento__photo--tall" data-reveal-item
+      src={images.tall.src}
+      alt={images.tall.alt}
+      widths={photoWidths}
+      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 416px"
+    />
+  </div>
+</section>
+
+<style>
+  .advantages {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-64);
+    /* 120 top and bottom. Figma's fixed 1068 frame clips the bottom to 8 — kept 120 on purpose */
+    padding: var(--space-120) 0;
+    background: var(--color-bg-inverse);
+  }
+
+  .advantages__head {
+    padding-left: var(--layout-gutter);
+  }
+
+  /* ── Bento ── */
+  .bento {
+    display: flex;
+    gap: var(--space-8);
+    height: var(--layout-bento-height);
+  }
+
+  .bento__column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+  .bento__column--left {
+    flex-shrink: 0;
+    width: calc(var(--layout-bento-left-width) + var(--layout-edge));
+  }
+  .bento__column--center {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .bento__photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--photo-position, 50% 50%);
+  }
+  .bento__photo--studio {
+    flex-shrink: 0;
+    height: var(--layout-bento-studio-height);
+  }
+  .bento__photo--tall {
+    flex-shrink: 0;
+    width: var(--layout-bento-right-width);
+  }
+
+  /* Left: list tile fills the height above the studio photo */
+  .bento__list-tile {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    padding: var(--space-32) var(--space-32) var(--space-32) var(--layout-gutter);
+    background: var(--color-bg-deep);
+  }
+  .bento__list-title {
+    color: var(--color-text-inverse);
+    opacity: 0.5;
+  }
+  .bento__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    list-style: none;
+  }
+
+  /* Center: two photos, then the panel with texts and button at its bottom */
+  .bento__image-row {
+    flex-shrink: 0;
+    display: flex;
+    gap: var(--space-8);
+    height: var(--layout-bento-image-row-height);
+  }
+  .bento__image-row :global(.bento__photo) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .bento__panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: var(--space-32);
+    padding: var(--layout-bento-panel-top) var(--space-40) var(--space-40);
+    background: var(--color-bg-deep);
+  }
+  .bento__texts {
+    display: flex;
+    gap: var(--space-32);
+    width: 100%;
+    color: var(--color-text-inverse);
+  }
+  .bento__texts p {
+    flex: 1;
+    opacity: 0.7;
+  }
+
+  .bento__wordmark {
+    position: absolute;
+    top: var(--layout-bento-wordmark-top);
+    left: var(--space-40);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--text-wordmark-family);
+    font-weight: var(--text-wordmark-weight);
+    font-size: var(--text-wordmark-size);
+    line-height: var(--text-wordmark-line-height);
+    letter-spacing: var(--text-wordmark-letter-spacing);
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-text-inverse);
+    pointer-events: none;
+  }
+
+  /* ── Tablet: the centre column is too narrow for the wordmark next to the tall photo ── */
+  @media (max-width: 1200px) and (min-width: 769px) {
+    .bento {
+      flex-wrap: wrap;
+      height: auto;
+    }
+    .bento__column--left,
+    .bento__column--center {
+      height: var(--layout-bento-height);
+    }
+    .bento__photo--tall {
+      width: 100%;
+      height: var(--layout-bento-tall-photo-height-mobile);
+    }
+    .bento__wordmark {
+      font-size: min(var(--text-wordmark-size), var(--text-wordmark-size-fluid-tablet));
+    }
+  }
+
+  /* ── Mobile (Figma "Landing — Mobile", 390) ── */
+  @media (max-width: 768px) {
+    .advantages {
+      gap: var(--space-32);
+      padding: var(--space-64) 0;
+    }
+    .advantages__head {
+      padding: 0 var(--layout-gutter-mobile);
+    }
+    .bento {
+      flex-direction: column;
+      height: auto;
+    }
+    .bento__column--left,
+    .bento__photo--tall {
+      width: 100%;
+    }
+    .bento__list-tile {
+      padding: var(--space-32) var(--layout-gutter-mobile);
+    }
+    .bento__photo--studio {
+      height: var(--layout-bento-studio-height-mobile);
+      object-position: var(--photo-position-mobile, 50% 50%);
+    }
+    .bento__image-row {
+      height: var(--layout-bento-image-row-height-mobile);
+    }
+    .bento__panel {
+      padding: var(--layout-bento-panel-top-mobile) var(--layout-gutter-mobile) var(--space-32);
+    }
+    .bento__texts {
+      flex-direction: column;
+      gap: var(--space-16);
+    }
+    .bento__wordmark {
+      top: var(--layout-bento-wordmark-top-mobile);
+      left: var(--layout-gutter-mobile);
+      font-size: var(--text-wordmark-size-mobile);
+    }
+    .bento__photo--tall {
+      height: var(--layout-bento-tall-photo-height-mobile);
+    }
+  }
+</style>

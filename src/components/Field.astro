@@ -1,0 +1,143 @@
+---
+/*
+ * Field — Figma component (node 122:55)
+ * Types: Input, Select (with chevron), Textarea. Focus state uses the brass border.
+ */
+import chevron from '../assets/icons/chevron.svg';
+
+interface Props {
+  label: string;
+  name: string;
+  type?: 'input' | 'select' | 'textarea';
+  inputType?: 'text' | 'tel' | 'email';
+  placeholder?: string;
+  options?: string[];
+  required?: boolean;
+  autocomplete?: string;
+  /** Prefix for the element id — keeps ids unique when the form appears twice on a page */
+  idPrefix?: string;
+}
+
+const {
+  label,
+  name,
+  type = 'input',
+  inputType = 'text',
+  placeholder,
+  options = [],
+  required = false,
+  autocomplete,
+  idPrefix = 'field',
+} = Astro.props;
+const id = `${idPrefix}-${name}`;
+---
+
+<div class="field">
+  <label class="field__label text-label-caps" for={id}>{label}</label>
+
+  {
+    type === 'input' && (
+      <input
+        class="field__box text-body"
+        id={id}
+        name={name}
+        type={inputType}
+        placeholder={placeholder}
+        required={required}
+        autocomplete={autocomplete}
+      />
+    )
+  }
+
+  {
+    type === 'select' && (
+      <div class="field__select">
+        <select class="field__box text-body" id={id} name={name} required={required}>
+          {options.map((option) => (
+            <option value={option}>{option}</option>
+          ))}
+        </select>
+        <img
+          class="field__chevron"
+          src={chevron.src}
+          width={chevron.width}
+          height={chevron.height}
+          alt=""
+          aria-hidden="true"
+        />
+      </div>
+    )
+  }
+
+  {
+    type === 'textarea' && (
+      <textarea
+        class="field__box field__box--textarea text-body"
+        id={id}
+        name={name}
+        placeholder={placeholder}
+        required={required}
+      />
+    )
+  }
+</div>
+
+<style>
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    width: 100%;
+  }
+
+  .field__label {
+    color: var(--color-text-secondary);
+  }
+
+  .field__box {
+    width: 100%;
+    padding: var(--space-16);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-none);
+    background: var(--color-bg-primary);
+    color: var(--color-text-secondary);
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .field__box::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 1;
+  }
+
+  /* Figma: Focus state — brass border */
+  .field__box:focus,
+  .field__box:focus-visible {
+    border-color: var(--color-accent-default);
+  }
+
+  /* Figma: Textarea box is 128 high */
+  .field__box--textarea {
+    height: calc(var(--space-64) * 2);
+    resize: none;
+  }
+
+  .field__select {
+    position: relative;
+  }
+
+  .field__select .field__box {
+    appearance: none;
+    padding-right: calc(var(--space-16) + var(--space-24) + var(--space-12));
+    cursor: pointer;
+  }
+
+  /* Arrow from the UI kit, turned to point down (rotate 90° in Figma) */
+  .field__chevron {
+    position: absolute;
+    top: 50%;
+    right: var(--space-16);
+    transform: translateY(-50%) rotate(90deg);
+    pointer-events: none;
+  }
+</style>

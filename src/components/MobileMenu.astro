@@ -1,0 +1,131 @@
+---
+/*
+ * Mobile Menu — Figma frame "Mobile Menu — Open" (node 281:561)
+ * Full-screen ink menu: close ✕ + "The Frame Works" on top, big nav links below.
+ * Opens from the Top Bar menu buttons ([data-menu-open]); closes with ✕, Esc or a link click.
+ * Content: src/data/block1.ts (menu + nav)
+ */
+import { block1 } from '../data/block1';
+import closeIcon from '../assets/icons/close-large-inverse.svg';
+
+const { menu, nav } = block1;
+---
+
+<dialog class="menu" id="menu" tabindex="-1" aria-label={menu.label}>
+  <div class="menu__header">
+    <button class="menu__close" type="button" aria-label={menu.closeLabel} data-menu-close>
+      <img src={closeIcon.src} width={closeIcon.width} height={closeIcon.height} alt="" />
+    </button>
+    <p class="menu__brand text-label-caps">{menu.brand}</p>
+  </div>
+
+  <nav class="menu__nav" aria-label={menu.label}>
+    {nav.map((link) => <a class="menu__link link-underline" href={link.href}>{link.label}</a>)}
+  </nav>
+</dialog>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('#menu');
+
+  if (menu) {
+    document.querySelectorAll('[data-menu-open]').forEach((button) => {
+      button.addEventListener('click', () => {
+        menu.showModal();
+        // focus the menu itself: on ✕ the browser would draw its focus frame right away
+        menu.focus();
+      });
+    });
+    menu.querySelector('[data-menu-close]')?.addEventListener('click', () => menu.close());
+    // A link closes the menu, then the page scrolls to its section
+    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => menu.close()));
+  }
+</script>
+
+<style>
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: var(--space-24) var(--layout-gutter-mobile) var(--space-48);
+    border: 0;
+    background: var(--color-bg-deep);
+    color: var(--color-text-inverse);
+    overflow-y: auto;
+  }
+
+  .menu:focus {
+    outline: none;
+  }
+
+  .menu[open] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-120);
+    animation: menu-fade 0.3s ease-out;
+  }
+
+  .menu::backdrop {
+    background: var(--color-bg-deep);
+  }
+
+  .menu__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .menu__close {
+    display: flex;
+    align-items: center;
+    width: var(--layout-popup-close-width-mobile);
+    height: var(--layout-popup-close-height-mobile);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .menu__brand {
+    font-family: var(--text-brand-caps-family);
+  }
+
+  .menu__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-8);
+  }
+
+  .menu__link {
+    font-family: var(--text-menu-link-family);
+    font-weight: var(--text-menu-link-weight);
+    font-size: var(--text-menu-link-size);
+    line-height: var(--text-menu-link-line-height);
+    letter-spacing: var(--text-menu-link-letter-spacing);
+  }
+
+  .menu__link:hover {
+    color: var(--color-accent-hover);
+  }
+
+  .menu__link:focus-visible,
+  .menu__close:focus-visible {
+    outline: 1px solid var(--color-accent-default);
+    outline-offset: 4px;
+  }
+
+  /* Desktop: the same menu, on the page gutters */
+  @media (min-width: 769px) {
+    .menu {
+      padding: var(--space-40) var(--layout-gutter) var(--space-80);
+    }
+  }
+
+  @keyframes menu-fade {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

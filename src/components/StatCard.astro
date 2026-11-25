@@ -1,0 +1,149 @@
+---
+/*
+ * Stat Card — Figma component (node 262:261)
+ * H3 label, caption and a big number cropped at the bottom with a thin underline.
+ * Hover: the number rises from behind the underline until it is fully visible.
+ * Variants: light (viewfinder corners), accent (brass), dark (graphite).
+ */
+import ViewfinderCorners from './ViewfinderCorners.astro';
+
+interface Props {
+  label: string;
+  caption: string;
+  value: string;
+  variant?: 'light' | 'accent' | 'dark';
+}
+
+const { label, caption, value, variant = 'light' } = Astro.props;
+// Oldstyle 8 is taller than the other figures: it is set lower, like 3 and 5 (Figma: "Low Figure")
+const parts = value.split(/(8)/).filter(Boolean);
+---
+
+<article class:list={['stat', `stat--${variant}`]} data-reveal-item>
+  <h3 class="stat__label text-h3">{label}</h3>
+  <p class="stat__caption text-body">{caption}</p>
+  <div class="stat__crop">
+    <p class="stat__value">{parts.map((part) => (part === '8' ? <span class="stat__low">8</span> : part))}</p>
+  </div>
+  {variant === 'light' && <ViewfinderCorners variant="card" />}
+</article>
+
+<style>
+  .stat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding: var(--space-32);
+    /* clip, not hidden: a hidden box can still be scrolled (scrollIntoView, find-in-page)
+       and the number would jump up */
+    overflow: clip;
+    /* the number scales with the card width (see --text-number-display-fluid) */
+    container-type: inline-size;
+  }
+
+  /* The number is a big Syne Bold figure; its box keeps only the top ~78%,
+     so the bottom of the digits is cut off by the underline (as in Figma). */
+  .stat__crop {
+    position: relative;
+    /* pinned to the card bottom: cards in a row share the height, so numbers line up
+       even when one caption wraps to two lines */
+    margin-top: auto;
+    height: var(--text-number-display-crop);
+    font-family: var(--text-number-stat-family);
+    font-weight: var(--text-number-stat-weight);
+    font-size: min(var(--text-number-display-size), var(--text-number-display-fluid));
+    line-height: var(--text-number-stat-line-height);
+    letter-spacing: var(--text-number-display-letter-spacing);
+    /* Figma keeps the font's oldstyle figures here (exception to the lining-nums rule) */
+    font-variant-numeric: oldstyle-nums;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+  }
+
+  /* Hides the number below the underline with the card colour. Not a clip: browsers round a clip
+     and the underline differently, which leaves a gap or an extra pixel between them. */
+  .stat__crop::after {
+    content: '';
+    position: absolute;
+    top: calc(100% + 1px);
+    right: 0;
+    left: calc(var(--space-8) * -1);
+    height: 1em;
+    background: var(--stat-bg);
+  }
+
+  .stat__value {
+    position: absolute;
+    top: var(--text-number-display-offset);
+    left: calc(var(--space-4) * -1);
+    white-space: nowrap;
+  }
+
+  .stat__low {
+    position: relative;
+    top: var(--text-number-display-low);
+  }
+
+  .stat__label {
+    font-size: min(var(--text-h3-size), var(--text-stat-label-fluid));
+  }
+
+  .stat__label,
+  .stat__caption,
+  .stat__value {
+    transition: transform var(--stat-rise-duration) var(--stat-rise-ease);
+  }
+
+  @media (hover: hover) {
+    .stat:hover .stat__value {
+      transform: translateY(calc(var(--stat-rise) * -1));
+    }
+    /* the texts step up a little to leave the number some air */
+    .stat:hover :is(.stat__label, .stat__caption) {
+      transform: translateY(calc(var(--space-8) * -1));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stat__label,
+    .stat__caption,
+    .stat__value {
+      transition: none;
+    }
+  }
+
+  /* Variants — colours from Figma */
+  .stat--light {
+    --stat-bg: var(--color-bg-primary);
+    background: var(--stat-bg);
+    color: var(--color-text-primary);
+  }
+  .stat--light .stat__caption {
+    color: var(--color-text-secondary);
+  }
+
+  .stat--accent {
+    --stat-bg: var(--color-accent-default);
+    background: var(--stat-bg);
+    color: var(--color-accent-on-accent);
+  }
+
+  .stat--dark {
+    --stat-bg: var(--color-bg-inverse);
+    background: var(--stat-bg);
+    color: var(--color-text-inverse);
+  }
+  .stat--dark .stat__caption {
+    color: var(--color-border-default);
+  }
+
+  /* ── Mobile: tighter padding, smaller number (Figma mobile Stat Card) ── */
+  @media (max-width: 768px) {
+    .stat {
+      padding: var(--space-24);
+    }
+    .stat__crop {
+      font-size: min(var(--text-number-display-size-mobile), var(--text-number-display-fluid));
+    }
+  }
+</style>

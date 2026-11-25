@@ -1,0 +1,84 @@
+---
+/*
+ * Facts — "About the studio" section (Figma: desktop 125:35, mobile 244:146)
+ * Desktop: dark title column (fixed 400) + 2×2 grid of Stat Cards that stretches.
+ * Mobile (≤ 768px): everything in one column with 8px gaps.
+ * Content: src/data/facts.ts
+ */
+import { facts } from '../../data/facts';
+import SectionTitle from '../SectionTitle.astro';
+import StatCard from '../StatCard.astro';
+---
+
+<section class="facts" id={facts.id} aria-labelledby="facts-title">
+  <div class="facts__title">
+    <SectionTitle
+      id="facts-title"
+      theme="dark"
+      eyebrow={facts.eyebrow}
+      title={facts.title}
+      accent={facts.accent}
+    />
+    <p class="facts__description text-body" data-reveal>{facts.description}</p>
+  </div>
+
+  <div class="facts__grid" data-reveal-group>
+    {facts.stats.map((stat) => <StatCard {...stat} />)}
+  </div>
+</section>
+
+<style>
+  /* Figma: cream section with a 4px strip on top, title column and grid side by side, gap 16 */
+  .facts {
+    display: flex;
+    gap: var(--space-16);
+    width: 100%;
+    padding-top: var(--space-4);
+    background: var(--color-bg-primary);
+  }
+
+  /* Facts Title: fixed width, fills the height; title on top, text at the bottom.
+     Figma uses space-between with no gap, so on mobile (hug height) the text sits
+     right under the heading. */
+  .facts__title {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-shrink: 0;
+    width: calc(var(--layout-facts-title-width) + var(--layout-edge));
+    padding: var(--space-40) var(--space-40) var(--space-40) var(--layout-gutter);
+    background: var(--color-bg-inverse);
+  }
+
+  .facts__description {
+    color: var(--color-border-default);
+  }
+
+  /* Stats Grid: stretches, two equal columns, gap 16 */
+  .facts__grid {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-16);
+  }
+
+  /* ── Mobile (Figma "Landing — Mobile", 390) ── */
+  @media (max-width: 768px) {
+    .facts {
+      flex-direction: column;
+      gap: var(--space-8);
+      padding-top: 0;
+    }
+
+    .facts__title {
+      width: 100%;
+      padding: calc(var(--space-48) + var(--space-8)) var(--layout-gutter-mobile) var(--space-40);
+    }
+
+    .facts__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+  }
+</style>

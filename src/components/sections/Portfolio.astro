@@ -1,0 +1,147 @@
+---
+/*
+ * Portfolio — "Completed projects" section (Figma: desktop 179:162, mobile 244:245)
+ * Desktop: three columns 8px apart, 960 high —
+ *   Intro (384: text block + team card 420), Stack (3 equal cards), Feature (620 card + rest).
+ * Mobile (≤ 768px): everything in one column, cards 260 high (feature 420).
+ * Content: src/data/portfolio.ts
+ */
+import { portfolio } from '../../data/portfolio';
+import SectionTitle from '../SectionTitle.astro';
+import Button from '../Button.astro';
+import ProjectCard from '../ProjectCard.astro';
+
+const { intro, stack, feature } = portfolio;
+// Photo widths per column (desktop / mobile)
+const introSizes = '(max-width: 768px) 100vw, (min-width: 1441px) calc(384px + (100vw - 1440px) / 2), 384px';
+const columnSizes = '(max-width: 768px) 100vw, calc((100vw - 400px) / 2)';
+---
+
+<section class="portfolio" data-reveal-group id={portfolio.id} aria-labelledby="portfolio-title">
+  <div class="portfolio__column portfolio__column--intro">
+    <div class="portfolio__intro">
+      <SectionTitle
+        id="portfolio-title"
+        theme="dark"
+        eyebrow={portfolio.eyebrow}
+        title={portfolio.title}
+        accent={portfolio.accent}
+      />
+      <p class="portfolio__description text-body" data-reveal>{portfolio.description}</p>
+      <div class="portfolio__count" data-reveal>
+        {/* role + label: screen readers get the final figure, not the running one */}
+        <p class="portfolio__count-value text-number-stat" role="img" aria-label={portfolio.count.value} data-counter={portfolio.count.count}>{portfolio.count.value}</p>
+        <p class="portfolio__count-caption text-body-sm">{portfolio.count.caption}</p>
+      </div>
+      <Button label={portfolio.cta.label} href={portfolio.cta.href} variant="inverse" data-reveal />
+    </div>
+    <ProjectCard {...intro} sizes={introSizes} class="portfolio__card--tall" />
+  </div>
+
+  <div class="portfolio__column portfolio__column--stack">
+    {stack.map((card) => <ProjectCard {...card} sizes={columnSizes} class="portfolio__card--fill" />)}
+  </div>
+
+  <div class="portfolio__column portfolio__column--feature">
+    <ProjectCard {...feature[0]} sizes={columnSizes} class="portfolio__card--feature" />
+    <ProjectCard {...feature[1]} sizes={columnSizes} class="portfolio__card--fill" />
+  </div>
+</section>
+
+<style>
+  .portfolio {
+    display: flex;
+    gap: var(--space-8);
+    /* Fixed 960 as in Figma: the intro content (≈ 547) is a bit taller than its 532 slot,
+       so its bottom padding gets squeezed to ≈ 33 — the button still clears the card */
+    height: var(--layout-portfolio-height);
+    background: var(--color-bg-deep);
+  }
+
+  .portfolio__column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+  .portfolio__column--intro {
+    flex-shrink: 0;
+    width: calc(var(--layout-portfolio-intro-width) + var(--layout-edge));
+  }
+  /* The team card touches the left edge: its text sits on the gutter */
+  .portfolio__column--intro :global(.project) {
+    --project-padding-left: var(--layout-gutter);
+  }
+  .portfolio__column--stack,
+  .portfolio__column--feature {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Intro: fills the height above the team card */
+  .portfolio__intro {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-32);
+    padding: var(--space-48) var(--space-40) var(--space-48) var(--layout-gutter);
+  }
+  .portfolio__description,
+  .portfolio__count-caption {
+    color: var(--color-border-default);
+  }
+  .portfolio__count {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+  .portfolio__count-value {
+    /* tabular: digits keep their width while the counter runs */
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--color-text-inverse);
+  }
+
+  /* Card sizes inside the columns (global: the class lands on the ProjectCard root) */
+  .portfolio :global(.portfolio__card--tall) {
+    flex-shrink: 0;
+    height: var(--layout-project-card-tall);
+  }
+  .portfolio :global(.portfolio__card--feature) {
+    flex-shrink: 0;
+    height: var(--layout-project-card-feature);
+  }
+  .portfolio :global(.portfolio__card--fill) {
+    flex: 1;
+  }
+
+  /* ── Tablet: narrow middle columns — card captions get the regular 24 padding ── */
+  @media (max-width: 1200px) and (min-width: 769px) {
+    .portfolio__column--stack :global(.project),
+    .portfolio__column--feature :global(.project) {
+      --project-padding-left: var(--space-24);
+    }
+  }
+
+  /* ── Mobile (Figma "Landing — Mobile", 390) ── */
+  @media (max-width: 768px) {
+    .portfolio {
+      flex-direction: column;
+      height: auto;
+    }
+    .portfolio__column--intro {
+      width: 100%;
+    }
+    .portfolio__intro {
+      padding: var(--space-64) var(--layout-gutter-mobile) var(--space-40);
+    }
+    .portfolio :global(.portfolio__card--tall),
+    .portfolio :global(.portfolio__card--fill) {
+      flex: none;
+      height: var(--layout-project-card-height-mobile);
+    }
+    .portfolio :global(.portfolio__card--feature) {
+      height: var(--layout-project-card-tall);
+    }
+  }
+</style>

@@ -1,0 +1,215 @@
+---
+/*
+ * Service Row — Figma component "Service Row" (Breakpoint=Desktop 262:287, Mobile)
+ * Index + two-line display title, description / duration, price with Book button,
+ * 1–2 photo slots. Desktop: three columns. Mobile (≤ 768px): one column.
+ * Between 769 and 1200 the title takes the full width above details and photos.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Button from './Button.astro';
+
+interface Props {
+  index: string;
+  title: readonly string[];
+  description: string;
+  duration: string;
+  price: string;
+  images: readonly { src: ImageMetadata; alt: string }[];
+  bookLabel: string;
+}
+
+const { index, title, description, duration, price, images, bookLabel } = Astro.props;
+// Mobile: one photo fills the width, two share it
+const mobileSize = images.length > 1 ? '50vw' : '100vw';
+---
+
+<article class="service" data-reveal-item>
+  <div class="service__title-block">
+    <p class="service__index text-label-caps">{index}</p>
+    <h3 class="service__title">
+      {title.map((line) => <span>{line}</span>)}
+    </h3>
+  </div>
+
+  <div class="service__details">
+    <div class="service__top text-body-sm">
+      <p class="service__description">{description}</p>
+      <p class="service__duration">{duration}</p>
+    </div>
+    <div class="service__bottom">
+      <p class="service__price">{price}</p>
+      <Button
+        label={bookLabel}
+        variant="secondary"
+        aria-haspopup="dialog"
+        aria-controls="booking"
+        aria-label={`${bookLabel}: ${title.join(' ').toLowerCase()}`}
+        data-booking-open
+      />
+    </div>
+  </div>
+
+  <div class="service__images">
+    {
+      images.map((image) => (
+        <Image
+          class="service__image"
+          src={image.src}
+          alt={image.alt}
+          widths={[352, 704, 1056]}
+          sizes={`(max-width: 768px) ${mobileSize}, 176px`}
+        />
+      ))
+    }
+  </div>
+</article>
+
+<style>
+  .service {
+    display: flex;
+    gap: var(--space-40);
+    align-items: flex-start;
+    padding: var(--space-16) 0 var(--space-24);
+    border-top: 1px solid var(--color-border-default);
+    background: var(--color-bg-primary);
+  }
+
+  /* Title Block: fills the free width, index on top, title at the bottom */
+  .service__title-block {
+    flex: 1;
+    min-width: 0;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .service__index {
+    color: var(--color-text-secondary);
+  }
+
+  .service__title {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--text-service-title-family);
+    font-weight: var(--text-service-title-weight);
+    font-size: var(--text-service-title-size);
+    line-height: var(--text-service-title-line-height);
+    letter-spacing: var(--text-service-title-letter-spacing);
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+  }
+
+  /* Details: fixed 240, text on top, price + button at the bottom */
+  .service__details {
+    flex-shrink: 0;
+    align-self: stretch;
+    width: var(--layout-service-details-width);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: var(--space-16);
+  }
+
+  .service__top {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-16);
+  }
+  .service__description {
+    width: var(--layout-service-description-width);
+    color: var(--color-text-primary);
+  }
+  .service__duration {
+    flex-shrink: 0;
+    white-space: nowrap;
+    color: var(--color-text-secondary);
+  }
+
+  .service__bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
+  }
+  .service__price {
+    font-family: var(--text-price-family);
+    font-weight: var(--text-price-weight);
+    font-size: var(--text-price-size);
+    line-height: var(--text-price-line-height);
+    /* Figma keeps Cormorant's own oldstyle figures here (no OpenType overrides),
+       unlike the lining figures used for stats elsewhere */
+    font-variant-numeric: oldstyle-nums;
+    color: var(--color-text-primary);
+  }
+
+  /* Images: fixed 360, photos aligned right */
+  .service__images {
+    flex-shrink: 0;
+    width: var(--layout-service-images-width);
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-8);
+  }
+  .service__image {
+    width: var(--layout-service-image-width);
+    height: var(--layout-service-image-height);
+    object-fit: cover;
+  }
+
+  /* ── Tablet: the 73px title no longer fits next to the other columns ── */
+  @media (max-width: 1200px) and (min-width: 769px) {
+    .service {
+      flex-wrap: wrap;
+      row-gap: var(--space-24);
+    }
+    .service__title-block {
+      flex-basis: 100%;
+      gap: var(--space-16);
+    }
+    .service__images {
+      flex: 1;
+      width: auto;
+    }
+  }
+
+  /* ── Mobile (Figma Service Row, Breakpoint=Mobile) ── */
+  @media (max-width: 768px) {
+    .service {
+      flex-direction: column;
+      gap: calc(var(--space-16) + var(--space-4));
+      padding: calc(var(--space-16) + var(--space-4)) 0 var(--space-32);
+    }
+    .service__title-block,
+    .service__details,
+    .service__images {
+      width: 100%;
+    }
+    .service__title {
+      font-size: min(var(--text-service-title-size-mobile), var(--text-service-title-size-fluid-mobile));
+    }
+    .service__details {
+      padding-top: 0;
+      gap: calc(var(--space-16) + var(--space-4));
+    }
+    .service__top {
+      gap: 0;
+    }
+    .service__description {
+      flex: 1;
+      width: auto;
+    }
+    .service__bottom {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .service__image {
+      flex: 1;
+      min-width: 0;
+      width: auto;
+      height: var(--layout-service-image-height-mobile);
+    }
+  }
+</style>

@@ -1,0 +1,159 @@
+---
+/*
+ * 404 page (Figma: "404 — Desktop" 355:634, "404 — Mobile" 355:674)
+ * Full-screen: dimmed corridor photo, Top Bar on top, "404" in viewfinder corners,
+ * title, text and two buttons in the middle, legal line at the bottom.
+ * Content: src/data/notFound.ts
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TopBar from '../components/TopBar.astro';
+import ViewfinderCorners from '../components/ViewfinderCorners.astro';
+import Button from '../components/Button.astro';
+import MobileMenu from '../components/MobileMenu.astro';
+import BookingModal from '../components/BookingModal.astro';
+import { block1 } from '../data/block1';
+import { footer } from '../data/footer';
+import { notFound } from '../data/notFound';
+---
+
+<BaseLayout title={notFound.meta.title} description={notFound.meta.description} noindex>
+  <main class="error">
+    <Image class="error__bg" src={notFound.image} alt="" widths={[800, 1440, 2400]} sizes="100vw" loading="eager" />
+
+    <TopBar logo={block1.logo} menuLabel={block1.menuLabel} menuToggleLabel={block1.menuToggleLabel} nav={block1.nav} />
+
+    <div class="error__content">
+      <p class="error__eyebrow text-label-caps">{notFound.eyebrow}</p>
+      <div class="error__frame">
+        <p class="error__code">{notFound.code}</p>
+        <ViewfinderCorners mobileVariant="small" />
+      </div>
+      <h1 class="error__title">
+        <span class="text-h2">{notFound.title}</span>
+        <span class="error__accent text-h2-accent">{notFound.accent}</span>
+      </h1>
+      <p class="error__description text-body">{notFound.description}</p>
+      <div class="error__actions">
+        <Button label={notFound.home.label} href={notFound.home.href} variant="primary" />
+        <Button label={notFound.book} variant="inverse" fillOnHover aria-haspopup="dialog" aria-controls="booking" data-booking-open />
+      </div>
+    </div>
+
+    <div class="error__bottom text-body-sm">
+      <p>{footer.copyright}</p>
+      <a href={footer.privacy.href}>{footer.privacy.label}</a>
+    </div>
+  </main>
+  <MobileMenu />
+  <BookingModal />
+</BaseLayout>
+
+<style>
+  .error {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-48);
+    min-height: 100svh;
+    padding: var(--space-40) calc(var(--space-48) + var(--layout-edge));
+    overflow: hidden;
+    background: var(--color-bg-deep);
+    color: var(--color-text-inverse);
+  }
+
+  /* Figma: the photo at 35% over ink */
+  .error__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.35;
+  }
+
+  .error__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-32);
+    text-align: center;
+  }
+
+  .error__eyebrow,
+  .error__accent {
+    color: var(--color-text-accent);
+  }
+
+  .error__frame {
+    position: relative;
+    padding: var(--layout-error-frame-padding);
+  }
+  .error__code {
+    font-family: var(--text-headline-family);
+    font-weight: var(--text-headline-weight);
+    font-size: var(--text-error-code-size);
+    line-height: var(--text-headline-line-height);
+    letter-spacing: var(--text-wordmark-letter-spacing);
+  }
+
+  .error__title {
+    display: flex;
+    flex-direction: column;
+    font: inherit;
+  }
+
+  .error__description {
+    max-width: var(--layout-error-description-width);
+    color: var(--color-border-default);
+  }
+
+  .error__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-16);
+  }
+
+  .error__bottom {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    color: var(--color-border-default);
+  }
+  .error__bottom a:hover,
+  .error__bottom a:focus-visible {
+    color: var(--color-accent-default);
+  }
+
+  /* ── Mobile (Figma 355:674) ── */
+  @media (max-width: 768px) {
+    .error {
+      gap: var(--space-32);
+      padding: var(--space-24) var(--layout-gutter-mobile) var(--space-40);
+    }
+    .error__content {
+      gap: var(--space-24);
+    }
+    .error__frame {
+      padding: var(--layout-error-frame-padding-mobile);
+    }
+    .error__code {
+      font-size: var(--text-error-code-size-mobile);
+    }
+    .error__actions {
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-12);
+    }
+    .error__bottom {
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-8);
+    }
+  }
+</style>

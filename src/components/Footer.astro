@@ -1,0 +1,137 @@
+---
+/*
+ * Footer — Figma component "Footer" (Desktop 124:95, Mobile 262:379)
+ * Dark footer with navigation, socials, oversized logo in a viewfinder frame and legal line.
+ * Mobile (≤ 768px): nav and socials stacked, logo on two lines, legal line stacked.
+ * Content: src/data/footer.ts (+ nav from src/data/block1.ts)
+ */
+import { footer } from '../data/footer';
+import { block1 } from '../data/block1';
+import ViewfinderCorners from './ViewfinderCorners.astro';
+---
+
+<footer class="footer">
+  <div class="footer__top text-nav" data-reveal>
+    <nav class="footer__nav" aria-label={footer.navLabel}>
+      {block1.nav.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+    <ul class="footer__socials" aria-label={footer.socialsLabel}>
+      {footer.socials.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+    </ul>
+  </div>
+
+  <div class="footer__logo" data-reveal>
+    <p class="footer__logo-text">
+      <span>{footer.logo[0]}</span> <span>{footer.logo[1]}</span>
+    </p>
+    <ViewfinderCorners variant="hero" mobileVariant="small" />
+  </div>
+
+  <div class="footer__bottom text-body-sm" data-reveal>
+    <p>{footer.copyright}</p>
+    <a href={footer.privacy.href}>{footer.privacy.label}</a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-48);
+    padding: var(--space-80) var(--layout-gutter);
+    background: var(--color-bg-deep);
+  }
+
+  .footer a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .footer a:hover,
+  .footer a:focus-visible {
+    color: var(--color-accent-default);
+  }
+
+  .footer__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    white-space: nowrap;
+  }
+
+  .footer__nav {
+    display: flex;
+    gap: var(--space-32);
+    color: var(--color-text-inverse);
+  }
+
+  .footer__socials {
+    display: flex;
+    gap: var(--space-24);
+    list-style: none;
+    color: var(--color-text-accent);
+  }
+
+  /* Logo inside the viewfinder corners */
+  .footer__logo {
+    position: relative;
+    padding: var(--layout-footer-logo-padding);
+  }
+
+  .footer__logo-text {
+    font-family: var(--text-logo-family);
+    font-weight: var(--text-logo-weight);
+    /* 172 as in Figma, smaller when the line would not fit the screen */
+    font-size: min(var(--text-logo-size), var(--text-logo-size-fluid));
+    line-height: var(--text-logo-line-height);
+    letter-spacing: var(--text-logo-letter-spacing);
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-text-inverse);
+  }
+
+  .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--color-border-inverse);
+    color: var(--color-border-default);
+  }
+
+
+  /* ── Mobile (Figma "Footer / Mobile", 390) ── */
+  @media (max-width: 768px) {
+    .footer {
+      gap: var(--space-40);
+      padding: var(--space-48) var(--layout-gutter-mobile) var(--space-40);
+    }
+
+    .footer__top {
+      flex-direction: column;
+      gap: var(--space-24);
+    }
+    .footer__nav {
+      flex-wrap: wrap;
+      gap: var(--space-12) var(--space-24);
+    }
+
+    .footer__logo {
+      padding: var(--layout-footer-logo-padding-mobile);
+    }
+    .footer__logo-text span {
+      display: block;
+    }
+    .footer__logo-text {
+      font-size: min(var(--text-logo-size-mobile), var(--text-logo-size-fluid-mobile));
+      line-height: var(--text-logo-line-height-mobile);
+    }
+
+    .footer__bottom {
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+  }
+</style>

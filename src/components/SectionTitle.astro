@@ -1,0 +1,59 @@
+---
+/*
+ * Section Title — Figma component set "Section Title" (node 122:66)
+ * Eyebrow label + two-line heading: regular line and italic accent line.
+ * Theme=Light for light sections, Theme=Dark for dark sections.
+ */
+interface Props {
+  eyebrow: string;
+  title: string;
+  accent: string;
+  theme?: 'light' | 'dark';
+  /** id for the heading, so the section can point aria-labelledby at it */
+  id?: string;
+  /** Heading level: h2 inside the landing, h1 when the title heads its own page */
+  level?: 'h1' | 'h2';
+}
+
+const { eyebrow, title, accent, theme = 'light', id, level = 'h2' } = Astro.props;
+const Heading = level;
+---
+
+<div class:list={['section-title', `section-title--${theme}`]} data-reveal>
+  <p class="section-title__eyebrow text-label-caps">{eyebrow}</p>
+  <Heading class="section-title__heading" id={id}>
+    <span class="section-title__line text-h2">{title}</span>
+    <span class="section-title__accent text-h2-accent">{accent}</span>
+  </Heading>
+</div>
+
+<style>
+  .section-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-16);
+  }
+
+  .section-title__heading {
+    display: flex;
+    flex-direction: column;
+    font: inherit;
+  }
+
+  .section-title--light .section-title__eyebrow,
+  .section-title--light .section-title__accent {
+    color: var(--color-accent-default);
+  }
+  .section-title--light .section-title__line {
+    color: var(--color-text-primary);
+  }
+
+  .section-title--dark .section-title__eyebrow,
+  .section-title--dark .section-title__accent {
+    color: var(--color-text-accent);
+  }
+  .section-title--dark .section-title__line {
+    color: var(--color-text-inverse);
+  }
+</style>

@@ -1,0 +1,250 @@
+---
+/*
+ * Privacy policy page (Figma: "Privacy Policy — Desktop" 354:558, "— Mobile" 354:674)
+ * Dark header with the Top Bar and title, then intro + contents and the policy sections,
+ * then the Footer. Mobile (≤ 768px): one column, no contents list.
+ * Content: src/data/privacy.ts
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TopBar from '../components/TopBar.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import Footer from '../components/Footer.astro';
+import MobileMenu from '../components/MobileMenu.astro';
+import BookingModal from '../components/BookingModal.astro';
+import { block1 } from '../data/block1';
+import { privacy } from '../data/privacy';
+
+const number = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<BaseLayout title={privacy.meta.title} description={privacy.meta.description}>
+  <header class="page-header">
+    <div class="page-header__bar">
+      <TopBar logo={block1.logo} menuLabel={block1.menuLabel} menuToggleLabel={block1.menuToggleLabel} nav={block1.nav} />
+    </div>
+    <div class="page-header__title">
+      <SectionTitle level="h1" theme="dark" eyebrow={privacy.eyebrow} title={privacy.title} accent={privacy.accent} />
+      <p class="page-header__updated text-body-sm">{privacy.updated}</p>
+    </div>
+  </header>
+
+  <main class="privacy">
+    <aside class="privacy__aside">
+      <p class="privacy__intro text-body-lg" data-reveal>{privacy.intro}</p>
+      <nav class="privacy__contents" data-reveal aria-labelledby="privacy-contents">
+        <p class="privacy__contents-label text-label-caps" id="privacy-contents">{privacy.contentsLabel}</p>
+        <ol class="privacy__contents-list">
+          {
+            privacy.sections.map((section, i) => (
+              <li>
+                <a class="text-nav" href={`#${section.id}`}>
+                  <span class="privacy__contents-number">{number(i)}</span>
+                  {section.title}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+    </aside>
+
+    <div class="privacy__sections">
+      {
+        privacy.sections.map((section, i) => (
+          <section class="privacy__section" data-reveal id={section.id} aria-labelledby={`${section.id}-title`}>
+            <div class="privacy__head">
+              <p class="privacy__number text-label-caps" aria-hidden="true">{number(i)}</p>
+              <h2 class="privacy__title text-h3" id={`${section.id}-title`}>{section.title}</h2>
+            </div>
+            <div class="privacy__body text-body">
+              {section.body.map((block) =>
+                Array.isArray(block) ? (
+                  <ul class="privacy__list">
+                    {block.map((item) => <li>{item}</li>)}
+                  </ul>
+                ) : (
+                  <p>{block}</p>
+                ),
+              )}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </main>
+
+  <Footer />
+  <MobileMenu />
+  <BookingModal />
+</BaseLayout>
+
+<style>
+  /* ── Header: same top bar position as the Hero, title on the page gutter ── */
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-120);
+    padding: var(--space-40) 0 var(--space-120);
+    background: var(--color-bg-deep);
+    color: var(--color-text-inverse);
+  }
+  .page-header__bar {
+    padding: 0 calc(var(--space-48) + var(--layout-edge));
+  }
+  .page-header__title {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    padding: 0 var(--layout-gutter);
+  }
+  .page-header__updated {
+    color: var(--color-border-default);
+  }
+
+  /* ── Content: intro + contents on the left, sections on the right ── */
+  .privacy {
+    display: flex;
+    gap: var(--space-80);
+    padding: var(--space-120) var(--layout-gutter);
+    background: var(--color-bg-primary);
+  }
+
+  .privacy__aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+    flex-shrink: 0;
+    width: var(--layout-privacy-aside-width);
+  }
+  .privacy__intro {
+    color: var(--color-text-primary);
+  }
+
+  .privacy__contents {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding-top: var(--space-32);
+    border-top: 1px solid var(--color-border-default);
+  }
+  .privacy__contents-label {
+    color: var(--color-text-secondary);
+  }
+  .privacy__contents-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    list-style: none;
+  }
+  .privacy__contents-list a {
+    display: inline-flex;
+    gap: var(--space-16);
+    color: var(--color-text-primary);
+    transition: color 0.2s ease;
+  }
+  .privacy__contents-list a:hover,
+  .privacy__contents-list a:focus-visible {
+    color: var(--color-accent-default);
+  }
+  .privacy__contents-number {
+    color: var(--color-accent-default);
+  }
+
+  .privacy__sections {
+    flex: 1;
+    min-width: 0;
+    border-bottom: 1px solid var(--color-border-default);
+  }
+
+  .privacy__section {
+    display: flex;
+    gap: var(--space-40);
+    padding: var(--space-24) 0 var(--space-40);
+    border-top: 1px solid var(--color-border-default);
+    scroll-margin-top: var(--space-24);
+  }
+
+  .privacy__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    flex-shrink: 0;
+    width: var(--layout-privacy-head-width);
+  }
+  .privacy__number {
+    color: var(--color-accent-default);
+  }
+  .privacy__title {
+    color: var(--color-text-primary);
+  }
+
+  /* Body starts level with the heading: number 16 + gap 12 */
+  .privacy__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    flex: 1;
+    min-width: 0;
+    padding-top: calc(var(--space-16) + var(--space-12));
+    color: var(--color-text-secondary);
+  }
+  .privacy__list {
+    padding-left: calc(var(--space-16) + var(--space-4));
+  }
+
+  /* ── Tablet: contents column and heading column get narrower ── */
+  @media (max-width: 1200px) and (min-width: 769px) {
+    .privacy {
+      gap: var(--space-48);
+    }
+    .privacy__aside {
+      width: calc(var(--layout-privacy-aside-width) * 0.7);
+    }
+    .privacy__section {
+      flex-direction: column;
+      gap: var(--space-16);
+    }
+    .privacy__head {
+      width: auto;
+    }
+    .privacy__body {
+      padding-top: 0;
+    }
+  }
+
+  /* ── Mobile (Figma 354:674) ── */
+  @media (max-width: 768px) {
+    .page-header {
+      gap: var(--space-64);
+      padding: var(--space-24) 0 var(--space-64);
+    }
+    .page-header__bar,
+    .page-header__title {
+      padding: 0 var(--layout-gutter-mobile);
+    }
+
+    .privacy {
+      flex-direction: column;
+      gap: var(--space-40);
+      padding: var(--space-64) var(--layout-gutter-mobile);
+    }
+    .privacy__aside {
+      width: auto;
+    }
+    .privacy__contents {
+      display: none;
+    }
+
+    .privacy__section {
+      flex-direction: column;
+      gap: var(--space-16);
+      padding: calc(var(--space-16) + var(--space-4)) 0 var(--space-32);
+    }
+    .privacy__head {
+      width: auto;
+    }
+    .privacy__body {
+      padding-top: 0;
+    }
+  }
+</style>

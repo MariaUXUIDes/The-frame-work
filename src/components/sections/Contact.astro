@@ -1,0 +1,232 @@
+---
+/*
+ * Contact — "Book a shoot" section (Figma: desktop 240:188, mobile 244:318)
+ * Desktop: intro column (headline, text, phone + address; photo strip at the bottom)
+ *          and the Contact Form, 480 wide, 80px apart.
+ * Mobile (≤ 768px): intro → form → photo strip.
+ * The strip (src/scripts/marquee.ts): square 200px photos 40 apart loop without end and pause under the
+ * mouse; its edges dissolve instead of cutting the photos.
+ * Content: src/data/contact.ts, form texts: src/data/booking.ts
+ * Sending the form opens the thank-you screen (BookingModal).
+ */
+import { Image } from 'astro:assets';
+import { contact } from '../../data/contact';
+import ContactForm from '../ContactForm.astro';
+---
+
+<section class="contact" id={contact.id} aria-labelledby="contact-title">
+  <div class="contact__intro">
+    <h2 class="contact__title" data-reveal id="contact-title">
+      {contact.title.map((line) => <span>{line}</span>)}
+    </h2>
+    <p class="contact__description text-body" data-reveal>{contact.description}</p>
+    <div class="contact__details" data-reveal>
+      <a class="contact__phone" href={contact.phone.href}>{contact.phone.label}</a>
+      <address class="contact__address text-body-sm">
+        {contact.address.map((line) => <span>{line}</span>)}
+      </address>
+    </div>
+  </div>
+
+  <div class="contact__form" data-reveal>
+    <ContactForm idPrefix="contact" />
+  </div>
+
+  {/* the set itself, then its copies on both sides */}
+  <div class="contact__strip" data-reveal data-marquee={contact.photos.length}>
+    <div class="contact__track" data-marquee-track>
+      {
+        ['main', 'after', 'after-2', 'before'].map((set) => (
+          <div class:list={['contact__set', `contact__set--${set}`]} aria-hidden={set === 'main' ? undefined : 'true'}>
+            {contact.photos.map((photo) => (
+              <Image class="contact__photo" src={photo.src} alt={set === 'main' ? photo.alt : ''} widths={[200, 400, 600]} sizes="(max-width: 768px) 160px, 200px" />
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Desktop: intro on the left (from the page edge), form on the right; strip under the intro */
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--layout-contact-form-width);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-80);
+    padding: var(--space-120) var(--layout-gutter) var(--space-120) 0;
+    background: var(--color-bg-primary);
+  }
+
+  .contact__intro {
+    display: flex;
+    flex-direction: column;
+    padding-left: var(--layout-gutter);
+  }
+
+  .contact__title {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--text-headline-family);
+    font-weight: var(--text-headline-weight);
+    font-size: var(--text-headline-size);
+    line-height: var(--text-headline-line-height);
+    letter-spacing: var(--text-headline-letter-spacing);
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-text-primary);
+  }
+
+  .contact__description {
+    max-width: var(--layout-contact-description-width);
+    margin-top: calc(var(--space-16) + var(--space-4));
+    color: var(--color-text-secondary);
+  }
+
+  .contact__details {
+    display: flex;
+    align-items: center;
+    gap: var(--space-40);
+    margin-top: calc(var(--space-16) + var(--space-4));
+  }
+
+  .contact__phone {
+    font-family: var(--text-phone-family);
+    font-weight: var(--text-phone-weight);
+    font-size: var(--text-phone-size);
+    line-height: var(--text-phone-line-height);
+    letter-spacing: var(--text-phone-letter-spacing);
+    /* Figma keeps Cormorant's oldstyle figures, as in the prices */
+    font-variant-numeric: oldstyle-nums;
+    white-space: nowrap;
+    color: var(--color-text-primary);
+    text-decoration: none;
+  }
+  .contact__phone:hover,
+  .contact__phone:focus-visible {
+    color: var(--color-accent-default);
+  }
+
+  .contact__address {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    font-style: normal;
+    color: var(--color-text-secondary);
+  }
+
+  .contact__form {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  /* Square photos 40 apart. The strip is wider than its solid part by a fade on both sides:
+     from the text margin to the last photo's edge the photos are fully visible */
+  .contact__strip {
+    --strip-gap: var(--space-40);
+    --strip-photo: var(--layout-contact-photo-size);
+    --strip-fade: var(--layout-contact-strip-fade);
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    width: calc(var(--layout-contact-strip-width) + 2 * var(--strip-fade));
+    /* half of the gap before the form stays free */
+    max-width: calc(100% - var(--layout-edge) + var(--space-40));
+    margin-left: var(--layout-edge);
+    overflow: clip;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black var(--strip-fade) calc(100% - var(--strip-fade)),
+      transparent
+    );
+  }
+  .contact__track {
+    position: relative;
+    width: max-content;
+    margin-left: var(--strip-fade);
+  }
+  .contact__set {
+    display: flex;
+    gap: var(--strip-gap);
+    padding-right: var(--strip-gap);
+    /* the absolute copies would shrink to the space left of them */
+    width: max-content;
+  }
+  .contact__set:not(.contact__set--main) {
+    position: absolute;
+    top: 0;
+  }
+  .contact__set--after { left: 100%; }
+  .contact__set--after-2 { left: 200%; }
+  .contact__set--before { right: 100%; }
+
+  .contact__photo {
+    flex-shrink: 0;
+    /* always square: the global max-width: 100% must not narrow them */
+    max-width: none;
+    width: var(--strip-photo);
+    height: var(--strip-photo);
+    object-fit: cover;
+  }
+
+  /* ── Tablet: two columns no longer fit ── */
+  @media (max-width: 1200px) and (min-width: 769px) {
+    .contact {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      row-gap: var(--space-64);
+      padding-right: 0;
+    }
+    .contact__form {
+      grid-column: 1;
+      grid-row: auto;
+      max-width: var(--layout-contact-form-width);
+      margin-left: var(--layout-gutter);
+    }
+    .contact__strip {
+      grid-row: auto;
+      width: 100%;
+      max-width: none;
+    }
+  }
+
+  /* ── Mobile (Figma "Landing — Mobile", 390) ── */
+  @media (max-width: 768px) {
+    .contact {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      row-gap: var(--space-40);
+      padding: var(--space-64) 0;
+    }
+    .contact__intro {
+      padding: 0 var(--layout-gutter-mobile);
+    }
+    .contact__title {
+      font-size: min(var(--text-headline-size-mobile), var(--text-headline-size-fluid-mobile));
+    }
+    .contact__description,
+    .contact__details {
+      margin-top: var(--space-24);
+    }
+    .contact__details {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-12);
+    }
+    .contact__form {
+      grid-column: 1;
+      grid-row: auto;
+      padding: 0 var(--layout-gutter-mobile);
+    }
+    .contact__strip {
+      --strip-gap: var(--space-16);
+      --strip-photo: var(--layout-contact-photo-size-mobile);
+      --strip-fade: var(--layout-gutter-mobile);
+      grid-row: auto;
+      width: 100%;
+      max-width: none;
+    }
+  }
+</style>

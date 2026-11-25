@@ -1,0 +1,65 @@
+---
+/*
+ * Contact Form — Figma component (node 262:357)
+ * Field instances (Input ×4, Select, Textarea), consent Checkbox and Primary Send button.
+ */
+import { booking } from '../data/booking';
+import Field from './Field.astro';
+import Checkbox from './Checkbox.astro';
+import Button from './Button.astro';
+
+interface Props {
+  /** Prefix for field ids: the form is used in the booking dialog and in the Contact section */
+  idPrefix?: string;
+}
+
+const { idPrefix = 'booking' } = Astro.props;
+const { fields } = booking;
+---
+
+<form class="contact-form" data-contact-form>
+  <Field idPrefix={idPrefix} name="name" label={fields.name.label} placeholder={fields.name.placeholder} autocomplete="name" required />
+  <Field
+    idPrefix={idPrefix}
+    name="phone"
+    inputType="tel"
+    label={fields.phone.label}
+    placeholder={fields.phone.placeholder}
+    autocomplete="tel"
+    required
+  />
+  <Field
+    idPrefix={idPrefix}
+    name="email"
+    inputType="email"
+    label={fields.email.label}
+    placeholder={fields.email.placeholder}
+    autocomplete="email"
+  />
+  <Field idPrefix={idPrefix} name="date" label={fields.date.label} placeholder={fields.date.placeholder} />
+  <Field idPrefix={idPrefix} name="type" type="select" label={fields.type.label} options={fields.type.options} />
+  <Field idPrefix={idPrefix} name="comment" type="textarea" label={fields.comment.label} placeholder={fields.comment.placeholder} />
+
+  <div class="contact-form__submit">
+    <Checkbox name="consent" label={booking.consent} required />
+    <Button label={booking.submit} type="submit" variant="primary" />
+  </div>
+</form>
+
+<style>
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    width: 100%;
+  }
+
+  .contact-form__submit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    row-gap: var(--space-24);
+    padding-top: var(--space-8);
+  }
+</style>

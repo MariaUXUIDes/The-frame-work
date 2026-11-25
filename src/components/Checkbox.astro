@@ -1,0 +1,68 @@
+---
+/*
+ * Checkbox — Figma component (node 262:318). Consent checkbox for forms.
+ * Unchecked: 16px outline box. Checked: ink box with a cream check mark.
+ */
+interface Props {
+  name: string;
+  label: string;
+  required?: boolean;
+}
+
+const { name, label, required = false } = Astro.props;
+---
+
+<label class="checkbox text-body-sm">
+  <input class="checkbox__input" type="checkbox" name={name} required={required} />
+  <span class="checkbox__label">{label}</span>
+</label>
+
+<style>
+  .checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-12);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+  }
+
+  .checkbox__label {
+    white-space: pre-line;
+  }
+
+  .checkbox__input {
+    position: relative;
+    flex-shrink: 0;
+    width: var(--space-16);
+    height: var(--space-16);
+    margin: 0;
+    border: 1px solid var(--color-text-secondary);
+    border-radius: var(--radius-none);
+    background: none;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .checkbox__input:checked {
+    border-color: var(--color-text-primary);
+    background: var(--color-text-primary);
+  }
+
+  /* Check mark */
+  .checkbox__input:checked::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    width: calc(var(--space-4) + 1px);
+    height: var(--space-8);
+    border: solid var(--color-text-inverse);
+    border-width: 0 1.5px 1.5px 0;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .checkbox__input:focus-visible {
+    outline: 1px solid var(--color-accent-default);
+    outline-offset: 2px;
+  }
+</style>

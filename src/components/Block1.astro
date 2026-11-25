@@ -1,0 +1,278 @@
+---
+/*
+ * Block 1 — Hero (Figma: "Hero — Editorial", desktop 128:244, mobile 244:108).
+ * Mobile (≤ 768px): fills the screen; only the eyebrow above the title, title on two lines.
+ * Content: src/data/block1.ts
+ */
+import { Image } from 'astro:assets';
+import { block1 } from '../data/block1';
+import TopBar from './TopBar.astro';
+import Button from './Button.astro';
+---
+
+<section class="block1" aria-labelledby="block1-title">
+  <!-- Focus effect: blurred palette-toned photo with grain, one sharp full-colour window -->
+  <div class="block1__backdrop">
+    <div class="block1__stage">
+      <Image
+        class="block1__bg"
+        src={block1.image.blur}
+        alt=""
+        widths={[800, 1600]}
+        sizes="(max-width: 768px) 290vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="block1__grain" style={`background-image: url("${block1.image.grain.src}")`}></div>
+    </div>
+    <div class="block1__focus">
+      <Image
+        class="block1__focus-photo"
+        src={block1.image.focus}
+        alt={block1.image.alt}
+        widths={[532, 1064]}
+        sizes="(max-width: 768px) 130vw, (max-width: 1447px) 640px, 45vw"
+        quality={90}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+  <div class="block1__overlay" aria-hidden="true"></div>
+  <!-- Above the overlay, so the line keeps its gold down to the bottom -->
+  <div class="block1__backdrop" aria-hidden="true"><div class="block1__focus block1__focus--frame"></div></div>
+
+  <TopBar
+    logo={block1.logo}
+    menuLabel={block1.menuLabel}
+    menuToggleLabel={block1.menuToggleLabel}
+    nav={block1.nav}
+  />
+
+  <div class="block1__content">
+    <div class="block1__intro text-label-caps">
+      <p>{block1.eyebrow}</p>
+      <p class="block1__intro-text">{block1.intro}</p>
+    </div>
+
+    <div class="block1__headline-group">
+      <div class="block1__headline-frame">
+        <h1 id="block1-title" class="block1__title text-display-fluid">{block1.title}</h1>
+      </div>
+      <Button
+        label={block1.cta.label}
+        variant="inverse"
+        fillOnHover
+        aria-haspopup="dialog"
+        aria-controls="booking"
+        data-booking-open
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .block1 {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    /* Figma: width = Fill (stretches with the screen), height = Fixed 1080 */
+    width: 100%;
+    height: var(--layout-hero-height);
+    padding: var(--space-40) calc(var(--space-48) + var(--layout-edge)) var(--space-80);
+    overflow: hidden;
+    color: var(--color-text-inverse);
+  }
+
+  .block1__backdrop,
+  .block1__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .block1__backdrop {
+    overflow: hidden;
+    container-type: size;
+  }
+
+  /* The photo's own box, covering the hero like object-fit: cover, so the focus window
+     (in % of the photo) stays on the same spot at every screen size */
+  .block1__stage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100cqw, 100cqh * var(--hero-photo-ratio));
+    aspect-ratio: var(--hero-photo-ratio);
+    transform: translate(-50%, -50%);
+  }
+
+  .block1__bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .block1__grain {
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: overlay;
+    opacity: var(--hero-grain-opacity);
+  }
+
+  /* The sharp window. The photo inside sits exactly over the blurred one: the window only
+     crops it (narrower on phones and wide screens, so the line stays clear of the texts) */
+  .block1__focus {
+    --photo-height: max(100cqh, 100cqw / (var(--hero-photo-ratio)));
+    --photo-top: calc(50cqh - (var(--hero-focus-shift)) * var(--photo-height));
+    --window-top: max(var(--photo-top), var(--hero-focus-min-top));
+    position: absolute;
+    top: var(--window-top);
+    bottom: var(--hero-focus-bottom);
+    left: 50%;
+    width: min(
+      var(--hero-focus-max-width),
+      100cqw - 2 * (var(--layout-hero-intro-width) + var(--space-80)),
+      (var(--hero-focus-width)) * var(--photo-height)
+    );
+    transform: translateX(-50%);
+    overflow: hidden;
+  }
+
+  .block1__focus-photo {
+    position: absolute;
+    top: calc(var(--photo-top) - var(--window-top));
+    left: 50%;
+    width: calc((var(--hero-focus-width)) * var(--photo-height));
+    max-width: none;
+    height: auto;
+    transform: translateX(-50%);
+  }
+
+  .block1__focus--frame {
+    border: var(--hero-focus-line) solid var(--color-accent-default);
+  }
+
+  /* Figma "Overlay": ink 45% → 0 → 0 → 85% */
+  .block1__overlay {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-bg-deep) 45%, transparent) 0%,
+      transparent 22%,
+      transparent 41.827%,
+      color-mix(in srgb, var(--color-bg-deep) 85%, transparent) 100%
+    );
+  }
+
+  /* Full content width (Figma: Hero Content = Fill). It is the size container
+     for the headline: the frame and the title scale with it. */
+  .block1__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-16);
+    width: 100%;
+    container-type: inline-size;
+  }
+
+  /* Figma: Intro Row and Headline Group are 1256 of 1344 → 93.45% of the content width */
+  .block1__intro,
+  .block1__headline-group {
+    width: 93.45cqi;
+  }
+
+  /* Figma Intro Row: Label/Caps with a loose 235% line height, both texts sit on
+     the bottom edge. The row stretches with the screen; the texts do not scale —
+     13px type, the right column keeps its fixed 314px width and only moves. */
+  .block1__intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-24);
+    line-height: var(--text-label-caps-loose-line-height);
+  }
+
+  .block1__intro-text {
+    flex-shrink: 0;
+    width: var(--layout-hero-intro-width);
+    text-align: right;
+  }
+
+  .block1__headline-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-48);
+  }
+
+  /* Figma: Headline Frame fills the group, padding 28 / 20.
+     No corners: the title itself spans the group edge to edge */
+  .block1__headline-frame {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: calc(var(--space-24) + var(--space-4)) 0 calc(var(--space-16) + var(--space-4));
+  }
+
+  .block1__title {
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Tablet: too narrow for the window beside the intro text, so it ends above the text */
+  @media (max-width: 1200px) and (min-width: 769px) {
+    .block1__focus {
+      bottom: var(--hero-focus-bottom-tablet);
+      width: min(var(--hero-focus-max-width), 100cqw - 2 * var(--space-48));
+    }
+  }
+
+  /* ── Mobile (Figma "Landing — Mobile", 390 × 844) ── */
+  @media (max-width: 768px) {
+    .block1 {
+      height: var(--layout-hero-height-mobile);
+      padding: var(--space-24) var(--layout-gutter-mobile) var(--space-40);
+    }
+
+    .block1__focus {
+      bottom: var(--hero-focus-bottom-mobile);
+      width: calc(100cqw - 2 * var(--layout-gutter-mobile));
+    }
+
+    .block1__content {
+      gap: var(--space-24);
+    }
+
+    /* Only "Photo & Video Studio" stays above the title */
+    .block1__intro,
+    .block1__headline-group {
+      width: 100%;
+    }
+    .block1__intro-text {
+      display: none;
+    }
+
+    .block1__headline-group {
+      gap: var(--space-32);
+    }
+
+    .block1__headline-frame {
+      width: 100%;
+      padding: var(--space-8) 0;
+    }
+
+    .block1__title {
+      /* side bearings overhang, so the letters themselves reach the gutters */
+      flex: none;
+      width: calc(100% + 2 * var(--space-8));
+      font-size: var(--text-display-mobile-size);
+      line-height: var(--text-display-mobile-line-height);
+      white-space: normal;
+    }
+  }
+</style>

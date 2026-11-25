@@ -1,0 +1,105 @@
+---
+/*
+ * Project Card — Figma component "Project Card" (node 123:35)
+ * Photo tile for the "Completed projects" grid; caption sits bottom-left.
+ * Size comes from the parent (class / CSS), the photo always covers the tile.
+ * Hover: viewfinder corners appear in the four corners, as on the light Stat Card.
+ * position / positionMobile — object-position of the photo when Figma crops it.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import ViewfinderCorners from './ViewfinderCorners.astro';
+
+interface Props {
+  title: string;
+  meta: string;
+  image: ImageMetadata;
+  alt: string;
+  position?: string;
+  positionMobile?: string;
+  /** sizes attribute for the responsive photo */
+  sizes: string;
+  class?: string;
+}
+
+const { title, meta, image, alt, position = '50% 50%', positionMobile, sizes, class: className } = Astro.props;
+---
+
+<article
+  class:list={['project', className]}
+  data-reveal-item
+  style={`--project-position: ${position}; --project-position-mobile: ${positionMobile ?? position}`}
+>
+  <Image class="project__image" src={image} alt={alt} widths={[400, 800, 1200]} sizes={sizes} />
+  <h3 class="project__title text-label-caps">{title}</h3>
+  <p class="project__meta text-body-sm">{meta}</p>
+  <ViewfinderCorners variant="card-light" />
+</article>
+
+<style>
+  .project {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--space-4);
+    /* Figma: 80 on the left (the section sets --project-padding-left where it differs) */
+    padding: var(--space-24) var(--space-24) var(--space-24) var(--project-padding-left, var(--space-80));
+    overflow: hidden;
+    background: var(--color-bg-inverse);
+  }
+
+  .project__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--project-position);
+  }
+
+  .project :global(.corners) {
+    /* off the edge: the cream marks would merge with the cream section above */
+    inset: var(--space-8);
+    opacity: 0;
+    transition: opacity var(--project-hover-duration) ease;
+  }
+  @media (hover: hover) {
+    .project:hover :global(.corners) {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .project :global(.corners) {
+      transition: none;
+    }
+  }
+
+  .project__title,
+  .project__meta {
+    position: relative;
+    white-space: nowrap;
+  }
+  .project__title {
+    color: var(--color-text-inverse);
+  }
+  .project__meta {
+    color: var(--color-border-default);
+  }
+
+  /* Tablet: the narrow columns are too tight for one line */
+  @media (max-width: 1200px) and (min-width: 769px) {
+    .project__title {
+      white-space: normal;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .project {
+      padding: var(--space-24);
+    }
+    .project__image {
+      object-position: var(--project-position-mobile);
+    }
+  }
+</style>

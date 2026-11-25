@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="112" height="56" viewBox="0 0 112 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Viewfinder Corners" clip-path="url(#clip0_0_30)">
+<path id="Corner / Top Left" d="M1 15V1H15" stroke-width="1.5" stroke="#EDE3D4"/>
+<path id="Corner / Top Right" d="M97 1H111V15" stroke-width="1.5" stroke="#EDE3D4"/>
+<path id="Corner / Bottom Left" d="M1 41V55H15" stroke-width="1.5" stroke="#EDE3D4"/>
+<path id="Corner / Bottom Right" d="M97 55H111V41" stroke-width="1.5" stroke="#EDE3D4"/>
+</g>
+<defs>
+<clipPath id="clip0_0_30">
+<rect width="112" height="56" fill="white"/>
+</clipPath>
+</defs>
+</svg>

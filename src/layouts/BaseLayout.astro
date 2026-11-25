@@ -1,0 +1,74 @@
+---
+/*
+ * Base layout: <html>, <head> with all SEO tags, global styles.
+ * Defaults come from src/data/site.ts; pages pass their own title/description.
+ * noindex: pages that must stay out of search results (404).
+ */
+import '../styles/global.css';
+import { site, structuredData } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  /* adds the LocalBusiness JSON-LD (home page only) */
+  structured?: boolean;
+}
+
+const { title = site.title, description = site.description, noindex = false, structured = false } = Astro.props;
+
+// Absolute URLs need `site` in astro.config.mjs
+const siteUrl = Astro.site?.href ?? Astro.url.origin + '/';
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
+const ogImage = new URL(site.ogImage.src, siteUrl).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+
+    <!-- Icons (Figma → "Favicon & OG") -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content={site.themeColor} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={String(site.ogImage.width)} />
+    <meta property="og:image:height" content={String(site.ogImage.height)} />
+    <meta property="og:image:alt" content={site.ogImage.alt} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={site.ogImage.alt} />
+
+    {!noindex && <link rel="sitemap" href="/sitemap.xml" />}
+    {structured && <script type="application/ld+json" set:html={JSON.stringify(structuredData(siteUrl))} />}
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/reveal';
+      import '../scripts/counter';
+      import '../scripts/marquee';
+    </script>
+  </body>
+</html>

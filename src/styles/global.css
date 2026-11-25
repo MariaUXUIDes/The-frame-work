@@ -1,0 +1,195 @@
+@import './fonts.css';
+@import './variables.css';
+
+/* ── Reset ──────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  /* Size container for --layout-edge (100cqw = page width without the scrollbar) */
+  container-type: inline-size;
+  min-height: 100vh;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--text-body-family);
+  font-weight: var(--text-body-weight);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  /* Figma: Lining numbers for stats */
+  font-variant-numeric: lining-nums;
+}
+
+img,
+picture,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Text style utilities (1:1 with Figma text styles) ──────────────────── */
+.text-display-xl {
+  font-family: var(--text-display-xl-family);
+  font-weight: var(--text-display-xl-weight);
+  font-size: var(--text-display-xl-size);
+  line-height: var(--text-display-xl-line-height);
+  letter-spacing: var(--text-display-xl-letter-spacing);
+}
+.text-display-fluid {
+  font-family: var(--text-display-xl-family);
+  font-weight: var(--text-display-xl-weight);
+  font-size: var(--text-display-fluid-size);
+  line-height: var(--text-display-xl-line-height);
+  letter-spacing: var(--text-display-xl-letter-spacing);
+}
+.text-h1 {
+  font-family: var(--text-h1-family);
+  font-weight: var(--text-h1-weight);
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line-height);
+  letter-spacing: var(--text-h1-letter-spacing);
+}
+.text-h2 {
+  font-family: var(--text-h2-family);
+  font-weight: var(--text-h2-weight);
+  font-size: var(--text-h2-size);
+  line-height: var(--text-h2-line-height);
+  letter-spacing: var(--text-h2-letter-spacing);
+}
+.text-h2-accent {
+  font-family: var(--text-h2-accent-family);
+  font-weight: var(--text-h2-accent-weight);
+  font-style: var(--text-h2-accent-style);
+  font-size: var(--text-h2-accent-size);
+  line-height: var(--text-h2-accent-line-height);
+  letter-spacing: var(--text-h2-accent-letter-spacing);
+}
+.text-h3 {
+  font-family: var(--text-h3-family);
+  font-weight: var(--text-h3-weight);
+  font-size: var(--text-h3-size);
+  line-height: var(--text-h3-line-height);
+  letter-spacing: var(--text-h3-letter-spacing);
+}
+.text-number-stat {
+  font-family: var(--text-number-stat-family);
+  font-weight: var(--text-number-stat-weight);
+  font-size: var(--text-number-stat-size);
+  line-height: var(--text-number-stat-line-height);
+  letter-spacing: var(--text-number-stat-letter-spacing);
+}
+.text-body-lg {
+  font-family: var(--text-body-lg-family);
+  font-weight: var(--text-body-lg-weight);
+  font-size: var(--text-body-lg-size);
+  line-height: var(--text-body-lg-line-height);
+}
+.text-body {
+  font-family: var(--text-body-family);
+  font-weight: var(--text-body-weight);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+}
+.text-body-sm {
+  font-family: var(--text-body-sm-family);
+  font-weight: var(--text-body-sm-weight);
+  font-size: var(--text-body-sm-size);
+  line-height: var(--text-body-sm-line-height);
+}
+.text-label-caps {
+  font-family: var(--text-label-caps-family);
+  font-weight: var(--text-label-caps-weight);
+  font-size: var(--text-label-caps-size);
+  line-height: var(--text-label-caps-line-height);
+  letter-spacing: var(--text-label-caps-letter-spacing);
+  text-transform: var(--text-label-caps-transform);
+}
+.text-button {
+  font-family: var(--text-button-family);
+  font-weight: var(--text-button-weight);
+  font-size: var(--text-button-size);
+  line-height: var(--text-button-line-height);
+  letter-spacing: var(--text-button-letter-spacing);
+}
+.text-nav {
+  font-family: var(--text-nav-family);
+  font-weight: var(--text-nav-weight);
+  font-size: var(--text-nav-size);
+  line-height: var(--text-nav-line-height);
+}
+.text-script {
+  font-family: var(--text-script-family);
+  font-weight: var(--text-script-weight);
+  font-size: var(--text-script-size);
+  line-height: var(--text-script-line-height);
+}
+
+/* ── Menu links: a line grows from the centre on hover and keyboard focus ──── */
+.link-underline {
+  position: relative;
+  transition: color var(--underline-duration) var(--underline-ease);
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: calc(var(--underline-thickness) * -1);
+  left: 50%;
+  width: 0;
+  height: var(--underline-thickness);
+  background: currentColor;
+  pointer-events: none;
+  transition:
+    width var(--underline-duration) var(--underline-ease),
+    left var(--underline-duration) var(--underline-ease);
+}
+.link-underline:focus-visible::after {
+  left: 0;
+  width: 100%;
+}
+/* Touch screens keep :hover after a tap, so the line is for a real pointer only */
+@media (hover: hover) {
+  .link-underline:hover::after {
+    left: 0;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-underline,
+  .link-underline::after {
+    transition: none;
+  }
+}
+
+/* ── Scroll reveal (src/scripts/reveal.ts): print everything, even not yet revealed ── */
+@media print {
+  [data-reveal],
+  [data-reveal-item] {
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+  }
+}

@@ -1,0 +1,173 @@
+---
+/*
+ * Button — Figma component "Button" (node 122:26)
+ * Variants: Primary (brass), Secondary (outline on light), Inverse (outline on dark).
+ * fillOnHover: "Book a shoot" buttons — four corner marks; on hover the outline closes
+ * (sides, then top and bottom) and the hover colour fills the button.
+ * Hover state from Figma is applied on :hover / :focus-visible.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import arrowRight from '../assets/icons/arrow-right.svg';
+
+interface Props extends HTMLAttributes<'button'> {
+  label: string;
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'inverse';
+  showIcon?: boolean;
+  fillOnHover?: boolean;
+  type?: 'button' | 'submit';
+}
+
+const { label, href, variant = 'primary', showIcon = true, fillOnHover = false, type = 'button', class: className, ...attrs } =
+  Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  {...attrs}
+  class:list={['button', `button--${variant}`, fillOnHover && 'button--fill', 'text-button', className]}
+  href={href}
+  type={href ? undefined : type}
+  style={`--icon-arrow: url("${arrowRight.src}"); --icon-w: ${arrowRight.width}px; --icon-h: ${arrowRight.height}px`}
+>
+  <span>{label}</span>
+  {showIcon && <span class="button__icon" aria-hidden="true" />}
+</Tag>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-12);
+    padding: var(--space-16) var(--space-32);
+    border: 1px solid transparent;
+    border-radius: var(--radius-none);
+    background: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  /* Arrow icon from the UI kit (size = the SVG's own size), tinted with the text colour */
+  .button__icon {
+    width: var(--icon-w);
+    height: var(--icon-h);
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask: var(--icon-arrow) center / contain no-repeat;
+  }
+
+  /* Primary */
+  .button--primary {
+    background-color: var(--color-accent-default);
+    color: var(--color-accent-on-accent);
+  }
+  .button--primary:hover,
+  .button--primary:focus-visible {
+    background-color: var(--color-accent-hover);
+  }
+
+  /* Secondary */
+  .button--secondary {
+    border-color: var(--color-border-inverse);
+    color: var(--color-text-primary);
+  }
+  .button--secondary:hover,
+  .button--secondary:focus-visible {
+    background-color: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+  }
+
+  /* Inverse */
+  .button--inverse {
+    border-color: var(--color-text-inverse);
+    color: var(--color-text-inverse);
+  }
+  .button--inverse:hover,
+  .button--inverse:focus-visible {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: var(--color-accent-on-accent);
+  }
+
+  /* Outline + fill: at rest four corner marks. On hover the sides close (0–0.3s), then the top
+     and bottom (0.5–0.8s), then the hover colour rises (0.8–1.2s). Leaving plays it back. */
+  .button--fill {
+    --side: var(--button-corner);
+    --flat: var(--button-corner);
+    position: relative;
+    isolation: isolate;
+    border-color: transparent;
+    background: linear-gradient(var(--color-accent-hover) 0 0) bottom / 100% 0 no-repeat border-box;
+    transition:
+      background-size var(--button-line-duration) ease-in-out,
+      color var(--button-line-duration) ease-in-out;
+  }
+  .button--fill::before,
+  .button--fill::after {
+    --line: linear-gradient(currentColor 0 0);
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -1px;
+    color: var(--color-text-inverse);
+    pointer-events: none;
+    background-repeat: no-repeat;
+  }
+  /* sides */
+  .button--fill::before {
+    background-image: var(--line), var(--line), var(--line), var(--line);
+    background-position: top left, bottom left, top right, bottom right;
+    background-size: var(--button-line) var(--side);
+    transition:
+      background-size var(--button-line-duration) ease-in-out 0.5s,
+      color var(--button-line-duration);
+  }
+  /* top and bottom */
+  .button--fill::after {
+    background-image: var(--line), var(--line), var(--line), var(--line);
+    background-position: top left, top right, bottom left, bottom right;
+    background-size: var(--flat) var(--button-line);
+    transition:
+      background-size var(--button-line-duration) ease-in-out 0.2s,
+      color var(--button-line-duration);
+  }
+  .button--fill:hover,
+  .button--fill:focus-visible {
+    --side: 51%;
+    --flat: 51%;
+    border-color: transparent;
+    background-color: transparent;
+    background-size: 100% 100%;
+    transition:
+      background-size var(--button-fill-duration) ease-out 0.8s,
+      color var(--button-fill-duration) ease-out 0.8s;
+  }
+  .button--fill:hover::before,
+  .button--fill:focus-visible::before {
+    color: var(--color-accent-hover);
+    transition:
+      background-size var(--button-line-duration) ease-in-out,
+      color var(--button-fill-duration) ease-out 0.8s;
+  }
+  .button--fill:hover::after,
+  .button--fill:focus-visible::after {
+    color: var(--color-accent-hover);
+    transition:
+      background-size var(--button-line-duration) ease-in-out 0.5s,
+      color var(--button-fill-duration) ease-out 0.8s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .button--fill,
+    .button--fill::before,
+    .button--fill::after,
+    .button--fill:is(:hover, :focus-visible),
+    .button--fill:is(:hover, :focus-visible)::before,
+    .button--fill:is(:hover, :focus-visible)::after {
+      transition: none;
+    }
+  }
+</style>

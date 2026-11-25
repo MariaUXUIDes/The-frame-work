@@ -1,0 +1,85 @@
+---
+/*
+ * Viewfinder Corners — Figma component (node 262:301)
+ * Four corner marks over the parent box. The parent must be position: relative.
+ * variant="hero": cream 33px marks (Hero headline frame)
+ * variant="card": ink 24px marks (light Stat Card)
+ * variant="card-light": the same 24px marks in cream (Project Card hover)
+ * variant="small": cream 20px marks, 1.5px stroke (mobile Hero and Footer frames)
+ * mobileVariant: another set shown instead at ≤ 768px (e.g. hero → small)
+ */
+import cornerTl from '../assets/icons/corner-tl.svg';
+import cornerTr from '../assets/icons/corner-tr.svg';
+import cornerBl from '../assets/icons/corner-bl.svg';
+import cornerBr from '../assets/icons/corner-br.svg';
+import statCornerTl from '../assets/icons/stat-corner-tl.svg';
+import statCornerTr from '../assets/icons/stat-corner-tr.svg';
+import statCornerBl from '../assets/icons/stat-corner-bl.svg';
+import statCornerBr from '../assets/icons/stat-corner-br.svg';
+import cardLightCornerTl from '../assets/icons/card-corner-light-tl.svg';
+import cardLightCornerTr from '../assets/icons/card-corner-light-tr.svg';
+import cardLightCornerBl from '../assets/icons/card-corner-light-bl.svg';
+import cardLightCornerBr from '../assets/icons/card-corner-light-br.svg';
+import smallCornerTl from '../assets/icons/small-corner-tl.svg';
+import smallCornerTr from '../assets/icons/small-corner-tr.svg';
+import smallCornerBl from '../assets/icons/small-corner-bl.svg';
+import smallCornerBr from '../assets/icons/small-corner-br.svg';
+
+interface Props {
+  variant?: 'hero' | 'card' | 'card-light' | 'small';
+  mobileVariant?: 'hero' | 'card' | 'card-light' | 'small';
+}
+
+const { variant = 'hero', mobileVariant } = Astro.props;
+
+const sets = {
+  hero: [cornerTl, cornerTr, cornerBl, cornerBr],
+  card: [statCornerTl, statCornerTr, statCornerBl, statCornerBr],
+  'card-light': [cardLightCornerTl, cardLightCornerTr, cardLightCornerBl, cardLightCornerBr],
+  small: [smallCornerTl, smallCornerTr, smallCornerBl, smallCornerBr],
+};
+const positions = ['tl', 'tr', 'bl', 'br'];
+const toCorners = (name: keyof typeof sets) => sets[name].map((icon, i) => ({ icon, pos: positions[i] }));
+const corners = toCorners(variant);
+const mobileCorners = mobileVariant ? toCorners(mobileVariant) : [];
+---
+
+<div class:list={['corners', mobileVariant && 'corners--has-mobile']} aria-hidden="true">
+  {
+    corners.map(({ icon, pos }) => (
+      <img class={`corner corner--${pos} corner--main`} src={icon.src} width={icon.width} height={icon.height} alt="" />
+    ))
+  }
+  {
+    mobileCorners.map(({ icon, pos }) => (
+      <img class={`corner corner--${pos} corner--mobile`} src={icon.src} width={icon.width} height={icon.height} alt="" />
+    ))
+  }
+</div>
+
+<style>
+  .corners {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .corner {
+    position: absolute;
+  }
+  .corner--tl { top: 0; left: 0; }
+  .corner--tr { top: 0; right: 0; }
+  .corner--bl { bottom: 0; left: 0; }
+  .corner--br { bottom: 0; right: 0; }
+
+  .corner--mobile {
+    display: none;
+  }
+  @media (max-width: 768px) {
+    .corners--has-mobile .corner--main {
+      display: none;
+    }
+    .corner--mobile {
+      display: block;
+    }
+  }
+</style>

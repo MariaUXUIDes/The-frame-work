@@ -1,0 +1,153 @@
+---
+/*
+ * Top Bar — Figma component set "Top Bar" (node 277:114)
+ * Breakpoint=Desktop: Fw monogram, nav links (Show Nav), menu button in viewfinder corners.
+ * Breakpoint=Mobile (≤ 768px): menu icon on the left, Fw centred, menu button on the right.
+ * Both menu buttons open the full-screen menu (MobileMenu.astro).
+ */
+import menuIcon from '../assets/icons/menu-icon.svg';
+import menuFrame from '../assets/icons/menu-button.svg';
+import menuLines from '../assets/icons/menu-lines.svg';
+
+interface NavLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  logo: string;
+  menuLabel: string;
+  menuToggleLabel: string;
+  nav?: NavLink[];
+}
+
+const { logo, menuLabel, menuToggleLabel, nav = [] } = Astro.props;
+const slot = `--slot-w: ${menuFrame.width}px; --slot-h: ${menuFrame.height}px`;
+---
+
+<div class="top-bar">
+  <!-- Mobile only: menu icon (Figma "Menu Toggle", 56 high, hugs the icon) -->
+  <button
+    class="top-bar__toggle"
+    type="button"
+    aria-label={menuToggleLabel}
+    aria-haspopup="dialog"
+    aria-controls="menu"
+    data-menu-open
+    style={slot}
+  >
+    <img src={menuLines.src} width={menuLines.width} height={menuLines.height} alt="" />
+  </button>
+
+  <a class="top-bar__logo text-script" href="/">{logo}</a>
+
+  {
+    nav.length > 0 && (
+      <nav class="top-bar__nav" aria-label="Main">
+        <ul>
+          {nav.map((link) => (
+            <li>
+              <a class="text-nav link-underline" href={link.href}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+
+  <button
+    class="top-bar__menu"
+    type="button"
+    aria-label={menuLabel}
+    aria-haspopup="dialog"
+    aria-controls="menu"
+    data-menu-open
+    style={slot}
+  >
+    <img class="top-bar__frame" src={menuFrame.src} width={menuFrame.width} height={menuFrame.height} alt="" />
+    <img src={menuIcon.src} width={menuIcon.width} height={menuIcon.height} alt="" />
+  </button>
+</div>
+
+<style>
+  .top-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    color: var(--color-text-inverse);
+  }
+
+  /* Centred between the monogram and the menu button, as in Figma */
+  .top-bar__nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .top-bar__nav ul {
+    display: flex;
+    align-items: center;
+    gap: var(--space-40);
+    list-style: none;
+  }
+
+  .top-bar__nav a:hover,
+  .top-bar__nav a:focus-visible {
+    color: var(--color-accent-hover);
+  }
+
+  .top-bar__toggle,
+  .top-bar__menu {
+    position: relative;
+    width: var(--slot-w);
+    height: var(--slot-h);
+    display: flex;
+    align-items: center;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .top-bar__menu {
+    justify-content: center;
+  }
+
+  /* Icon sits on the left edge of its slot (Figma: align left) */
+  .top-bar__toggle {
+    display: none;
+    justify-content: flex-start;
+  }
+
+  .top-bar__frame {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* ── Breakpoint=Mobile ─────────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .top-bar__toggle {
+      display: flex;
+    }
+
+    .top-bar__nav {
+      display: none;
+    }
+
+    /* Figma (hero instance 263:637): toggle hugs its 32px icon, so with space-between
+       Fw sits halfway between the toggle and the menu button — left of centre */
+    .top-bar__toggle {
+      width: auto;
+    }
+
+    /* Fw (62 high) overhangs the 56 bar evenly, as in Figma, so the buttons stay at the top */
+    .top-bar__logo {
+      display: flex;
+      align-items: center;
+      height: var(--layout-top-bar-height-mobile);
+    }
+  }
+</style>
