@@ -1,0 +1,232 @@
+# Pages CMS (https://app.pagescms.org): admin for the site's content.
+# Each entry edits one JSON file in content/; the site reads these files at build time, and every
+# save is a commit to main, so GitHub Actions republishes the site in about a minute.
+# Images go to public/images and are saved as /images/… — the site adds the /The-frame-work base
+# itself (withBase in src/utils/url.ts), so the paths work on GitHub Pages.
+
+media:
+  - name: images
+    label: Зображення
+    input: public/images
+    output: /images
+    categories: [image]
+    rename: safe
+
+content:
+  - name: hero
+    label: Перший екран
+    type: file
+    path: content/hero.json
+    fields:
+      - name: title
+        label: Заголовок
+        type: string
+        required: true
+        description: Великий напис по центру. Розмір підібрано під «The Frame Works» — довший заголовок може не вміститися в один рядок.
+      - name: subtitle
+        label: Підзаголовок
+        type: string
+        required: true
+        description: Короткий рядок над заголовком зліва.
+      - name: description
+        label: Текст праворуч
+        type: text
+        description: Абзац над заголовком справа (на телефоні не показується).
+      - name: button
+        label: Текст кнопки
+        type: string
+        required: true
+      - name: image
+        label: Зображення
+        type: image
+        required: true
+        description: Горизонтальне фото, бажано 2400 × 1792 або більше. Сайт сам обріже його по центру, розмиє фон і залишить чітке вікно посередині.
+      - name: imageAlt
+        label: Опис зображення
+        type: string
+        description: Для незрячих і пошуковиків — що на фото.
+
+  - name: facts
+    label: Цифри
+    type: file
+    path: content/facts.json
+    fields:
+      - name: stats
+        label: Картки
+        type: object
+        description: Чотири картки по порядку; колір кожної (світла, золота, світла, темна) залежить від місця.
+        list:
+          min: 4
+          max: 4
+          collapsible:
+            collapsed: false
+            summary: '{index}. {fields.label} — {fields.value}'
+        fields:
+          - name: value
+            label: Число
+            type: string
+            required: true
+            description: Наприклад 8+, 350+, 72 h, 15k+.
+          - name: label
+            label: Підпис
+            type: string
+            required: true
+          - name: caption
+            label: Опис
+            type: string
+            required: true
+
+  - name: services
+    label: Послуги
+    type: file
+    path: content/services.json
+    fields:
+      - name: items
+        label: Список послуг
+        type: object
+        description: Номери 01, 02, 03… ставляться самі за порядком.
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: '{index}. {fields.title}'
+        fields:
+          - name: title
+            label: Назва
+            type: text
+            required: true
+            description: Кожен рядок — окремий рядок великої назви (наприклад, «Product» і «Photography» з нового рядка).
+          - name: description
+            label: Опис
+            type: text
+            required: true
+          - name: duration
+            label: Тривалість
+            type: string
+            description: Наприклад «1–2 days».
+          - name: price
+            label: Ціна
+            type: string
+            required: true
+          - name: button
+            label: Текст кнопки
+            type: string
+            required: true
+          - name: images
+            label: Фото
+            type: object
+            description: Одне або два фото (вертикальні, приблизно 4 × 5).
+            list:
+              min: 1
+              max: 2
+            fields:
+              - name: image
+                label: Фото
+                type: image
+                required: true
+              - name: alt
+                label: Опис фото
+                type: string
+
+  - name: portfolio
+    label: Портфоліо
+    type: file
+    path: content/portfolio.json
+    fields:
+      - name: description
+        label: Опис
+        type: text
+        required: true
+      - name: projects
+        label: Проєкти
+        type: object
+        description: 'Шість місць у сітці по порядку: 1 — під описом, 2–4 — середня колонка, 5 — висока картка праворуч, 6 — під нею.'
+        list:
+          min: 6
+          max: 6
+          collapsible:
+            collapsed: true
+            summary: '{index}. {fields.title}'
+        fields:
+          - name: title
+            label: Назва
+            type: string
+            required: true
+          - name: meta
+            label: Підпис
+            type: string
+            description: Наприклад «Fashion brand · 2026».
+          - name: image
+            label: Фото
+            type: image
+            required: true
+          - name: alt
+            label: Опис фото
+            type: string
+
+  - name: advantages
+    label: Переваги
+    type: file
+    path: content/advantages.json
+    fields:
+      - name: title
+        label: Назва (перший рядок)
+        type: string
+        required: true
+      - name: accent
+        label: Назва (другий рядок, золотим курсивом)
+        type: string
+      - name: texts
+        label: Опис
+        type: text
+        description: Два абзаци — у двох колонках на темній панелі.
+        list:
+          min: 1
+          max: 2
+      - name: list
+        label: Список переваг
+        type: string
+        description: Перший пункт виділено, решта приглушені.
+        list:
+          min: 1
+
+  - name: contacts
+    label: Контакти
+    type: file
+    path: content/contacts.json
+    fields:
+      - name: phone
+        label: Телефон
+        type: string
+        required: true
+      - name: address
+        label: Адреса
+        type: string
+        required: true
+        description: 'Вулиця, місто — через кому, наприклад «14 Yaroslaviv Val St, Kyiv».'
+      - name: hours
+        label: Години роботи
+        type: string
+      - name: email
+        label: Email
+        type: string
+        description: Якщо порожньо — на сайті не показується.
+        pattern:
+          regex: '^$|^[^@\s]+@[^@\s]+\.[^@\s]+$'
+          message: Перевірте адресу email
+
+  - name: seo
+    label: SEO
+    type: file
+    path: content/seo.json
+    fields:
+      - name: title
+        label: Заголовок сторінки
+        type: string
+        required: true
+        description: Назва у вкладці браузера й у результатах пошуку (до ~60 символів).
+      - name: description
+        label: Опис для пошуку
+        type: text
+        required: true
+        description: Текст під назвою в результатах пошуку (до ~160 символів).

@@ -1,25 +1,24 @@
 /*
- * Advantages / Why clients choose us — all texts and photos.
+ * Advantages / Why clients choose us — photos and labels here; title, the two texts and the list
+ * from the admin (content/advantages.json).
  * Figma: Landing → "Advantages" (desktop 176:397, mobile 244:279)
  */
 import studioDetail from '../assets/images/advantages/studio-detail.jpg';
 import set from '../assets/images/advantages/set.png';
 import productShoot from '../assets/images/advantages/product-shoot.png';
 import behindTheScenes from '../assets/images/advantages/behind-the-scenes.jpg';
+import content from '../../content/advantages.json';
 
 export const advantages = {
   id: 'advantages',
   eyebrow: 'Advantages',
-  title: 'Why clients',
-  accent: 'choose us',
+  title: content.title,
+  accent: content.accent,
   listTitle: 'What you get',
   // First item is "Active", the rest "Muted" (List Item component)
-  list: ['Own studio', 'Turnkey production', 'Clear deadlines', 'Fixed price', 'Files in 72 hours', 'Full usage rights'],
+  list: content.list,
   wordmark: ['Frame', 'Works'],
-  texts: [
-    'Concept, stylist, models and retouch — one team that plans, shoots and delivers the whole project.',
-    'Own 200 m² studio, one team and one contract. Fixed price and delivery date are written down before the first frame.',
-  ],
+  texts: content.texts,
   cta: 'Book a shoot',
   images: {
     // Figma crops this square photo a bit below its top edge

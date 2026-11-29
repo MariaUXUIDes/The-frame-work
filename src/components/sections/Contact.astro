@@ -25,6 +25,7 @@ import ContactForm from '../ContactForm.astro';
       <a class="contact__phone" href={contact.phone.href}>{contact.phone.label}</a>
       <address class="contact__address text-body-sm">
         {contact.address.map((line) => <span>{line}</span>)}
+        {contact.email && <a class="contact__email" href={contact.email.href}>{contact.email.label}</a>}
       </address>
     </div>
   </div>
@@ -106,6 +107,11 @@ import ContactForm from '../ContactForm.astro';
   }
   .contact__phone:hover,
   .contact__phone:focus-visible {
+    color: var(--color-accent-default);
+  }
+
+  .contact__email:hover,
+  .contact__email:focus-visible {
     color: var(--color-accent-default);
   }
 

@@ -12,9 +12,6 @@ import Button from '../Button.astro';
 import ProjectCard from '../ProjectCard.astro';
 
 const { intro, stack, feature } = portfolio;
-// Photo widths per column (desktop / mobile)
-const introSizes = '(max-width: 768px) 100vw, (min-width: 1441px) calc(384px + (100vw - 1440px) / 2), 384px';
-const columnSizes = '(max-width: 768px) 100vw, calc((100vw - 400px) / 2)';
 ---
 
 <section class="portfolio" data-reveal-group id={portfolio.id} aria-labelledby="portfolio-title">
@@ -35,16 +32,16 @@ const columnSizes = '(max-width: 768px) 100vw, calc((100vw - 400px) / 2)';
       </div>
       <Button label={portfolio.cta.label} href={portfolio.cta.href} variant="inverse" data-reveal />
     </div>
-    <ProjectCard {...intro} sizes={introSizes} class="portfolio__card--tall" />
+    <ProjectCard {...intro} class="portfolio__card--tall" />
   </div>
 
   <div class="portfolio__column portfolio__column--stack">
-    {stack.map((card) => <ProjectCard {...card} sizes={columnSizes} class="portfolio__card--fill" />)}
+    {stack.map((card) => <ProjectCard {...card} class="portfolio__card--fill" />)}
   </div>
 
   <div class="portfolio__column portfolio__column--feature">
-    <ProjectCard {...feature[0]} sizes={columnSizes} class="portfolio__card--feature" />
-    <ProjectCard {...feature[1]} sizes={columnSizes} class="portfolio__card--fill" />
+    <ProjectCard {...feature[0]} class="portfolio__card--feature" />
+    <ProjectCard {...feature[1]} class="portfolio__card--fill" />
   </div>
 </section>
 

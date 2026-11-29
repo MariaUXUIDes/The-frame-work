@@ -28,8 +28,12 @@ src/
     global.css     reset + text-style utility classes; imports fonts + variables
   scripts/      client scripts (reveal.ts — scroll reveal, counter.ts — running number,
                 marquee.ts — looping photo strip, forms.ts — form checks and sending)
-  assets/images/  images processed by astro:assets
-tools/          hero-focus.mjs — builds the Hero focus images (blur, crop, grain)
+  assets/images/  images processed by astro:assets (photos not editable in the admin)
+content/        JSON edited in the Pages CMS admin (.pages.yml): hero, facts, services, portfolio,
+                advantages, contacts, seo. src/data/*.ts read them and add the fixed texts.
+tools/          hero-focus.mjs — builds the Hero focus images (blur + crop) from the admin's hero photo
+                before every dev / build (integration in astro.config.mjs); --grain rebuilds grain.png
+public/images/  photos picked in the admin (services, portfolio, hero), served as they are
 public/         static files served as-is (favicon)
 ```
 
@@ -53,6 +57,8 @@ public/         static files served as-is (favicon)
 - Scroll reveal (GSAP ScrollTrigger) lives in `src/scripts/reveal.ts`; mark a block with `data-reveal`,
   a grid with `data-reveal-group` and its cards with `data-reveal-item`. Off with reduced motion.
 - Content language: English (as in the layout).
+- Admin (Pages CMS): texts and photos listed in `.pages.yml` live only in `content/*.json`; never hardcode
+  them in components. Admin images are saved as `/images/…`; wrap them in `withBase()` when used.
 - Forms (booking popup + Contact section) post to a Google Apps Script web app (`booking.endpoint`
   in `src/data/booking.ts`) from `src/scripts/forms.ts`: Content-Type text/plain (no CORS preflight),
   JSON body, hidden `website` field as a spam trap. On success the browser goes to `/thanks`.

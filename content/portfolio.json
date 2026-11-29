@@ -1,0 +1,41 @@
+{
+  "description": "Every project is a separate story: from moodboard to the final frame.",
+  "projects": [
+    {
+      "title": "Team portraits",
+      "meta": "IT company · 2024",
+      "image": "/images/project-team-portraits.jpg",
+      "alt": "Three colleagues standing in front of a night office window"
+    },
+    {
+      "title": "Clothing catalog",
+      "meta": "Fashion brand · 2026",
+      "image": "/images/project-clothing-catalog.jpg",
+      "alt": "Model in a camel coat walking past a concrete wall"
+    },
+    {
+      "title": "Restaurant menu",
+      "meta": "Restaurant · 2026",
+      "image": "/images/project-restaurant-menu.jpg",
+      "alt": "Plated fish with vegetables on a dark wooden table"
+    },
+    {
+      "title": "Jewelry collection",
+      "meta": "Jewelry brand · 2025",
+      "image": "/images/project-jewelry-collection.jpg",
+      "alt": "Gold rings and a chain on a dark stone"
+    },
+    {
+      "title": "Business conference",
+      "meta": "Reportage · 2025",
+      "image": "/images/project-business-conference.jpg",
+      "alt": "Speaker with a microphone in front of the audience"
+    },
+    {
+      "title": "Cosmetics commercial",
+      "meta": "Video · 2025",
+      "image": "/images/project-cosmetics-commercial.jpg",
+      "alt": "Serum bottle with a dropper on wet black stone"
+    }
+  ]
+}

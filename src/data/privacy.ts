@@ -3,6 +3,8 @@
  * Figma: Landing → "Privacy Policy — Desktop" (354:558) / "Privacy Policy — Mobile" (354:674)
  * Draft text written for the layout: it must be reviewed by a lawyer before going live.
  */
+import contacts from '../../content/contacts.json';
+
 export const privacy = {
   meta: {
     title: 'Privacy policy — Frame Works',
@@ -21,7 +23,7 @@ export const privacy = {
       id: 'who-we-are',
       title: 'Who we are',
       body: [
-        'Frame Works is a photo and video studio at 14 Yaroslaviv Val St, Kyiv. We are responsible for the personal data you share with us through this website.',
+        `Frame Works is a photo and video studio at ${contacts.address}. We are responsible for the personal data you share with us through this website.`,
       ],
     },
     {
@@ -67,7 +69,7 @@ export const privacy = {
       id: 'contact-us',
       title: 'Contact us',
       body: [
-        'For any question about your data, call +380 12 345 67 89 or visit us at 14 Yaroslaviv Val St, Kyiv, Mon–Sat, 10:00–20:00.',
+        `For any question about your data, call ${contacts.phone}${contacts.email ? `, write to ${contacts.email}` : ''} or visit us at ${contacts.address}, ${contacts.hours}.`,
       ],
     },
   ] as { id: string; title: string; body: (string | string[])[] }[],

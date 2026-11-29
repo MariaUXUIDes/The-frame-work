@@ -1,10 +1,12 @@
 /*
- * Block 1 (Hero) — all texts and images.
+ * Block 1 (Hero) — menu texts here; title, subtitle, text, button and photo from the admin
+ * (content/hero.json).
  * Figma: Landing → "Hero — Editorial" (node 128:244)
  */
-// Built from hero-photographer.png by tools/hero-focus.mjs
-import heroBlur from '../assets/images/block1/hero-blur.png';
-import heroFocus from '../assets/images/block1/hero-focus.png';
+import hero from '../../content/hero.json';
+// Built from the hero photo by tools/hero-focus.mjs (runs before every dev / build)
+import heroBlur from '../assets/images/block1/generated/hero-blur.png';
+import heroFocus from '../assets/images/block1/generated/hero-focus.png';
 import grain from '../assets/images/block1/grain.png';
 import { withBase } from '../utils/url';
 
@@ -25,14 +27,13 @@ export const block1 = {
     blur: heroBlur,
     focus: heroFocus,
     grain,
-    alt: 'Photographer with a film camera standing under a stone arch at sunset',
+    alt: hero.imageAlt,
   },
-  eyebrow: 'Photo & Video Studio',
-  intro:
-    'Step into the frame: where your product meets its best light. Photo and video for websites, marketplaces and ads — shot in our own studio.',
-  title: 'The Frame Works',
+  eyebrow: hero.subtitle,
+  intro: hero.description,
+  title: hero.title,
   // Opens the booking dialog (BookingModal)
   cta: {
-    label: 'Book a shoot',
+    label: hero.button,
   },
 };

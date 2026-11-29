@@ -26,7 +26,7 @@ import ServiceRow from '../ServiceRow.astro';
   </div>
 
   <div class="services__list" data-reveal-group>
-    {services.items.map((item) => <ServiceRow {...item} bookLabel={services.bookLabel} />)}
+    {services.items.map((item) => <ServiceRow {...item} />)}
   </div>
 </section>
 

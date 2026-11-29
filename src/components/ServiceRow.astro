@@ -4,9 +4,8 @@
  * Index + two-line display title, description / duration, price with Book button,
  * 1–2 photo slots. Desktop: three columns. Mobile (≤ 768px): one column.
  * Between 769 and 1200 the title takes the full width above details and photos.
+ * Photos come from the admin (public/images) as they are: no resizing at build.
  */
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import Button from './Button.astro';
 
 interface Props {
@@ -15,13 +14,12 @@ interface Props {
   description: string;
   duration: string;
   price: string;
-  images: readonly { src: ImageMetadata; alt: string }[];
-  bookLabel: string;
+  images: readonly { src: string; alt: string }[];
+  /** Button text */
+  button: string;
 }
 
-const { index, title, description, duration, price, images, bookLabel } = Astro.props;
-// Mobile: one photo fills the width, two share it
-const mobileSize = images.length > 1 ? '50vw' : '100vw';
+const { index, title, description, duration, price, images, button } = Astro.props;
 ---
 
 <article class="service" data-reveal-item>
@@ -40,11 +38,11 @@ const mobileSize = images.length > 1 ? '50vw' : '100vw';
     <div class="service__bottom">
       <p class="service__price">{price}</p>
       <Button
-        label={bookLabel}
+        label={button}
         variant="secondary"
         aria-haspopup="dialog"
         aria-controls="booking"
-        aria-label={`${bookLabel}: ${title.join(' ').toLowerCase()}`}
+        aria-label={`${button}: ${title.join(' ').toLowerCase()}`}
         data-booking-open
       />
     </div>
@@ -53,13 +51,7 @@ const mobileSize = images.length > 1 ? '50vw' : '100vw';
   <div class="service__images">
     {
       images.map((image) => (
-        <Image
-          class="service__image"
-          src={image.src}
-          alt={image.alt}
-          widths={[352, 704, 1056]}
-          sizes={`(max-width: 768px) ${mobileSize}, 176px`}
-        />
+        <img class="service__image" src={image.src} alt={image.alt} loading="lazy" decoding="async" />
       ))
     }
   </div>

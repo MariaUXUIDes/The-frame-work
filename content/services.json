@@ -1,0 +1,47 @@
+{
+  "items": [
+    {
+      "title": "Product\nPhotography",
+      "description": "Catalogs, marketplaces and packshots with styling and retouch.",
+      "duration": "1–2 days",
+      "price": "from $150 / set",
+      "button": "Book",
+      "images": [
+        {
+          "image": "/images/service-product.jpg",
+          "alt": "Perfume bottle on a stone stand"
+        }
+      ]
+    },
+    {
+      "title": "Event\nReportage",
+      "description": "Conferences, openings, corporate events and team portraits.",
+      "duration": "1 day",
+      "price": "from $120 / hour",
+      "button": "Book",
+      "images": [
+        {
+          "image": "/images/service-event-stage.jpg",
+          "alt": "Speaker on stage at a conference"
+        },
+        {
+          "image": "/images/service-event-guests.jpg",
+          "alt": "Guests talking at an evening event"
+        }
+      ]
+    },
+    {
+      "title": "Video\nProduction",
+      "description": "Commercials, Reels and brand films — from script to final edit.",
+      "duration": "5–7 days",
+      "price": "from $900 / video",
+      "button": "Book",
+      "images": [
+        {
+          "image": "/images/service-video.jpg",
+          "alt": "Camera operator filming on set"
+        }
+      ]
+    }
+  ]
+}

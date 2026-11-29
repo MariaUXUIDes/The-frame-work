@@ -5,24 +5,21 @@
  * Size comes from the parent (class / CSS), the photo always covers the tile.
  * Hover: viewfinder corners appear in the four corners, as on the light Stat Card.
  * position / positionMobile — object-position of the photo when Figma crops it.
+ * Photos come from the admin (public/images) as they are: no resizing at build.
  */
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import ViewfinderCorners from './ViewfinderCorners.astro';
 
 interface Props {
   title: string;
   meta: string;
-  image: ImageMetadata;
+  image: string;
   alt: string;
   position?: string;
   positionMobile?: string;
-  /** sizes attribute for the responsive photo */
-  sizes: string;
   class?: string;
 }
 
-const { title, meta, image, alt, position = '50% 50%', positionMobile, sizes, class: className } = Astro.props;
+const { title, meta, image, alt, position = '50% 50%', positionMobile, class: className } = Astro.props;
 ---
 
 <article
@@ -30,7 +27,7 @@ const { title, meta, image, alt, position = '50% 50%', positionMobile, sizes, cl
   data-reveal-item
   style={`--project-position: ${position}; --project-position-mobile: ${positionMobile ?? position}`}
 >
-  <Image class="project__image" src={image} alt={alt} widths={[400, 800, 1200]} sizes={sizes} />
+  <img class="project__image" src={image} alt={alt} loading="lazy" decoding="async" />
   <h3 class="project__title text-label-caps">{title}</h3>
   <p class="project__meta text-body-sm">{meta}</p>
   <ViewfinderCorners variant="card-light" />

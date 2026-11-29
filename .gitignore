@@ -23,3 +23,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Hero focus images, built from content/hero.json by tools/hero-focus.mjs
+src/assets/images/block1/generated/
