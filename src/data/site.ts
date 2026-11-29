@@ -5,6 +5,7 @@
  * exported to public/.
  */
 import { contact } from './contact';
+import { withBase } from '../utils/url';
 
 export const site = {
   name: 'Frame Works',
@@ -15,7 +16,7 @@ export const site = {
   // matches --color-bg-deep (browser UI colour on mobile)
   themeColor: '#0e0c0a',
   ogImage: {
-    src: '/og-image.jpg',
+    src: withBase('/og-image.jpg'),
     width: 1200,
     height: 630,
     alt: 'Frame Works — photo and video studio: a woman with a film camera in a stone arch at sunset',
@@ -30,7 +31,7 @@ export const structuredData = (siteUrl: string) => ({
   description: site.description,
   url: siteUrl,
   image: new URL(site.ogImage.src, siteUrl).href,
-  logo: new URL('/favicon-512.png', siteUrl).href,
+  logo: new URL(withBase('/favicon-512.png'), siteUrl).href,
   telephone: contact.phone.href.replace('tel:', ''),
   address: {
     '@type': 'PostalAddress',

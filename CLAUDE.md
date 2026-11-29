@@ -10,6 +10,12 @@ Landing page for a photo & video studio, built from the Figma file "Landing".
 - `npm run build` — production build to `dist/`
 - `npm run preview` — preview the build
 
+## Deploy
+Every push to `main` publishes the site to GitHub Pages (`.github/workflows/deploy.yml`):
+https://MariaUXUIDes.github.io/The-frame-work. `base` in astro.config.mjs is `/The-frame-work`, so
+root-relative links and files from `public/` must go through `withBase()` (`src/utils/url.ts`);
+images imported through `astro:assets` get the base on their own.
+
 ## Structure
 ```
 src/

@@ -6,6 +6,7 @@
  */
 import '../styles/global.css';
 import { site, structuredData } from '../data/site';
+import { withBase } from '../utils/url';
 
 interface Props {
   title?: string;
@@ -33,11 +34,11 @@ const ogImage = new URL(site.ogImage.src, siteUrl).href;
     {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
 
     <!-- Icons (Figma → "Favicon & OG") -->
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="32x32" href={withBase('/favicon-32.png')} />
+    <link rel="icon" type="image/png" sizes="512x512" href={withBase('/favicon-512.png')} />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('/site.webmanifest')} />
     <meta name="theme-color" content={site.themeColor} />
 
     <!-- Open Graph -->
@@ -60,7 +61,7 @@ const ogImage = new URL(site.ogImage.src, siteUrl).href;
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={site.ogImage.alt} />
 
-    {!noindex && <link rel="sitemap" href="/sitemap.xml" />}
+    {!noindex && <link rel="sitemap" href={withBase('/sitemap.xml')} />}
     {structured && <script type="application/ld+json" set:html={JSON.stringify(structuredData(siteUrl))} />}
   </head>
   <body>

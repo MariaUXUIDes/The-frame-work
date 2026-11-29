@@ -1,8 +1,9 @@
 import type { APIRoute } from 'astro';
+import { withBase } from '../utils/url';
 
 // Indexable pages (404 is noindex and stays out)
 // (same form as the canonical links: the build outputs privacy/index.html → /privacy/)
-const pages = ['/', '/privacy/'];
+const pages = [withBase('/'), withBase('/privacy/')];
 
 export const GET: APIRoute = ({ site }) => {
   const urls = pages.map((path) => `  <url><loc>${new URL(path, site).href}</loc></url>`).join('\n');

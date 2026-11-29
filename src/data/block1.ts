@@ -6,6 +6,7 @@
 import heroBlur from '../assets/images/block1/hero-blur.png';
 import heroFocus from '../assets/images/block1/hero-focus.png';
 import grain from '../assets/images/block1/grain.png';
+import { withBase } from '../utils/url';
 
 export const block1 = {
   logo: 'Fw',
@@ -15,10 +16,10 @@ export const block1 = {
   menu: { label: 'Menu', closeLabel: 'Close menu', brand: 'The Frame Works' },
   // '/#…' so the links also work from /privacy and the 404 page
   nav: [
-    { label: 'Services', href: '/#services' },
-    { label: 'Portfolio', href: '/#portfolio' },
-    { label: 'About', href: '/#about' },
-    { label: 'Contacts', href: '/#contacts' },
+    { label: 'Services', href: withBase('/#services') },
+    { label: 'Portfolio', href: withBase('/#portfolio') },
+    { label: 'About', href: withBase('/#about') },
+    { label: 'Contacts', href: withBase('/#contacts') },
   ],
   image: {
     blur: heroBlur,
