@@ -13,6 +13,8 @@
   --color-golden-light: #f0c27e;
   --color-graphite: #2b2520;
   --color-ink: #0e0c0a;
+  /* not in Figma yet: form errors. Rust from the warm palette, 5.6:1 on cream */
+  --color-rust: #9a3b28;
 
   /* ── Semantic colour tokens ──────────────────────────────────────────── */
   --color-bg-primary: var(--color-cream-wall);
@@ -31,6 +33,8 @@
 
   --color-border-default: var(--color-warm-beige);
   --color-border-inverse: var(--color-graphite);
+
+  --color-text-error: var(--color-rust);
 
   /* ── Font families ───────────────────────────────────────────────────── */
   --font-heading: 'Cormorant Garamond', 'Times New Roman', serif;

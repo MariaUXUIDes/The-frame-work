@@ -7,10 +7,11 @@
  * The strip (src/scripts/marquee.ts): square 200px photos 40 apart loop without end and pause under the
  * mouse; its edges dissolve instead of cutting the photos.
  * Content: src/data/contact.ts, form texts: src/data/booking.ts
- * Sending the form opens the thank-you screen (BookingModal).
+ * After the request is sent the browser goes to the thank-you page (src/pages/thanks.astro).
  */
 import { Image } from 'astro:assets';
 import { contact } from '../../data/contact';
+import { booking } from '../../data/booking';
 import ContactForm from '../ContactForm.astro';
 ---
 
@@ -29,7 +30,7 @@ import ContactForm from '../ContactForm.astro';
   </div>
 
   <div class="contact__form" data-reveal>
-    <ContactForm idPrefix="contact" />
+    <ContactForm idPrefix="contact" source={booking.sources.contact} />
   </div>
 
   {/* the set itself, then its copies on both sides */}

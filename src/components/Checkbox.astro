@@ -61,6 +61,10 @@ const { name, label, required = false } = Astro.props;
     transform: translate(-50%, -50%) rotate(45deg);
   }
 
+  .checkbox__input[aria-invalid='true'] {
+    border-color: var(--color-text-error);
+  }
+
   .checkbox__input:focus-visible {
     outline: 1px solid var(--color-accent-default);
     outline-offset: 2px;

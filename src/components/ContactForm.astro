@@ -2,6 +2,8 @@
 /*
  * Contact Form — Figma component (node 262:357)
  * Field instances (Input ×4, Select, Textarea), consent Checkbox and Primary Send button.
+ * Sending, checks and the spam trap: src/scripts/forms.ts. After a request is sent the browser
+ * goes to the thank-you page (/thanks).
  */
 import { booking } from '../data/booking';
 import Field from './Field.astro';
@@ -11,13 +13,23 @@ import Button from './Button.astro';
 interface Props {
   /** Prefix for field ids: the form is used in the booking dialog and in the Contact section */
   idPrefix?: string;
+  /** Which form the request came from (`service` in the request) */
+  source: string;
 }
 
-const { idPrefix = 'booking' } = Astro.props;
-const { fields } = booking;
+const { idPrefix = 'booking', source } = Astro.props;
+const { fields, errors } = booking;
 ---
 
-<form class="contact-form" data-contact-form>
+<form
+  class="contact-form"
+  data-contact-form
+  data-source={source}
+  data-endpoint={booking.endpoint}
+  data-sending={booking.sending}
+  data-errors={JSON.stringify(errors)}
+  novalidate
+>
   <Field idPrefix={idPrefix} name="name" label={fields.name.label} placeholder={fields.name.placeholder} autocomplete="name" required />
   <Field
     idPrefix={idPrefix}
@@ -40,14 +52,30 @@ const { fields } = booking;
   <Field idPrefix={idPrefix} name="type" type="select" label={fields.type.label} options={fields.type.options} />
   <Field idPrefix={idPrefix} name="comment" type="textarea" label={fields.comment.label} placeholder={fields.comment.placeholder} />
 
+  {/* Spam trap: people never see or reach this field, bots fill it in. Not display:none —
+      some bots skip hidden fields. */}
+  <div class="contact-form__trap" aria-hidden="true">
+    <label>
+      Website
+      <input type="text" name="website" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+
   <div class="contact-form__submit">
     <Checkbox name="consent" label={booking.consent} required />
     <Button label={booking.submit} type="submit" variant="primary" />
   </div>
+
+  <p class="contact-form__status text-body-sm" role="alert" hidden></p>
 </form>
+
+<script>
+  import '../scripts/forms';
+</script>
 
 <style>
   .contact-form {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--space-16);
@@ -61,5 +89,17 @@ const { fields } = booking;
     justify-content: space-between;
     row-gap: var(--space-24);
     padding-top: var(--space-8);
+  }
+
+  .contact-form__trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .contact-form__status {
+    color: var(--color-text-error);
   }
 </style>

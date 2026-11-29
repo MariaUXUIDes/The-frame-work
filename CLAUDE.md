@@ -27,7 +27,7 @@ src/
     fonts.css      @fontsource imports
     global.css     reset + text-style utility classes; imports fonts + variables
   scripts/      client scripts (reveal.ts — scroll reveal, counter.ts — running number,
-                marquee.ts — looping photo strip)
+                marquee.ts — looping photo strip, forms.ts — form checks and sending)
   assets/images/  images processed by astro:assets
 tools/          hero-focus.mjs — builds the Hero focus images (blur, crop, grain)
 public/         static files served as-is (favicon)
@@ -53,3 +53,6 @@ public/         static files served as-is (favicon)
 - Scroll reveal (GSAP ScrollTrigger) lives in `src/scripts/reveal.ts`; mark a block with `data-reveal`,
   a grid with `data-reveal-group` and its cards with `data-reveal-item`. Off with reduced motion.
 - Content language: English (as in the layout).
+- Forms (booking popup + Contact section) post to a Google Apps Script web app (`booking.endpoint`
+  in `src/data/booking.ts`) from `src/scripts/forms.ts`: Content-Type text/plain (no CORS preflight),
+  JSON body, hidden `website` field as a spam trap. On success the browser goes to `/thanks`.

@@ -1,22 +1,16 @@
 ---
 /*
- * Booking Modal — Figma frames "Booking Modal" (274:482), "Booking Modal — Mobile" (283:518),
- * "Thank You — Desktop" (300:552) and "Thank You — Mobile" (300:602).
- * One <dialog> with two views:
- *   form   — title + Contact Form; opens from any element with [data-booking-open]
- *   thanks — "Thank you!" + "Back to the site"; shown after any Contact Form is sent
- *            (here or in the Contact section)
+ * Booking Modal — Figma frames "Booking Modal" (274:482), "Booking Modal — Mobile" (283:518).
+ * <dialog> with the title + Contact Form; opens from any element with [data-booking-open].
+ * After the request is sent the browser goes to the thank-you page (src/pages/thanks.astro).
  * Desktop: ink scrim 80% + cream panel 640 wide. Mobile (≤ 768px): the panel fills the screen,
  * with a top bar (close ✕ + "The Frame Works").
- * Closes with ✕, "Back to the site", a click on the scrim or Esc.
+ * Closes with ✕, a click on the scrim or Esc.
  */
 import { booking } from '../data/booking';
 import ContactForm from './ContactForm.astro';
-import Button from './Button.astro';
 import closeIcon from '../assets/icons/close.svg';
 import closeLargeIcon from '../assets/icons/close-large.svg';
-
-const { thanks } = booking;
 ---
 
 <dialog class="booking" id="booking" tabindex="-1" aria-labelledby="booking-title">
@@ -28,7 +22,7 @@ const { thanks } = booking;
       <p class="booking__brand text-label-caps">{booking.brand}</p>
     </div>
 
-    <div class="booking__view" data-booking-view="form">
+    <div class="booking__view">
       <div class="booking__header">
         <div class="booking__titles">
           <p class="booking__eyebrow text-label-caps">{booking.eyebrow}</p>
@@ -40,22 +34,7 @@ const { thanks } = booking;
         </button>
       </div>
 
-      <ContactForm />
-    </div>
-
-    <div class="booking__view" data-booking-view="thanks" hidden>
-      <div class="booking__header">
-        <div class="booking__titles">
-          <p class="booking__eyebrow text-label-caps">{thanks.eyebrow}</p>
-          <h2 class="booking__title text-h2" id="booking-thanks-title">{thanks.title}</h2>
-          <p class="booking__description text-body">{thanks.description}</p>
-        </div>
-        <button class="booking__close" type="button" aria-label={booking.closeLabel} data-booking-close>
-          <img src={closeIcon.src} width={closeIcon.width} height={closeIcon.height} alt="" />
-        </button>
-      </div>
-
-      <Button label={thanks.back} variant="primary" data-booking-close data-booking-back />
+      <ContactForm source={booking.sources.popup} />
     </div>
   </div>
 </dialog>
@@ -64,29 +43,14 @@ const { thanks } = booking;
   const dialog = document.querySelector<HTMLDialogElement>('#booking');
 
   if (dialog) {
-    const views = dialog.querySelectorAll<HTMLElement>('[data-booking-view]');
-    const titles = { form: 'booking-title', thanks: 'booking-thanks-title' };
-
-    const showView = (name: 'form' | 'thanks') => {
-      views.forEach((view) => (view.hidden = view.dataset.bookingView !== name));
-      dialog.setAttribute('aria-labelledby', titles[name]);
-      dialog.scrollTop = 0;
-    };
-
-    const open = (name: 'form' | 'thanks') => {
-      showView(name);
-      if (!dialog.open) {
-        dialog.showModal();
-        // focus the dialog itself: on ✕ the browser would draw its focus frame right away
-        dialog.focus();
-      }
-      if (name === 'thanks') dialog.querySelector<HTMLElement>('[data-booking-back]')?.focus();
-    };
-
     document.querySelectorAll('[data-booking-open]').forEach((trigger) => {
       trigger.addEventListener('click', (event) => {
         event.preventDefault();
-        open('form');
+        if (dialog.open) return;
+        dialog.scrollTop = 0;
+        dialog.showModal();
+        // focus the dialog itself: on ✕ the browser would draw its focus frame right away
+        dialog.focus();
       });
     });
 
@@ -97,19 +61,6 @@ const { thanks } = booking;
     // Click on the scrim (outside the panel) closes the dialog
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) dialog.close();
-    });
-
-    // Next time the dialog opens with the form again
-    dialog.addEventListener('close', () => showView('form'));
-
-    // No backend yet: after browser validation, reset the form and show the thank-you screen.
-    // Covers the form in this dialog and the one in the Contact section.
-    document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
-      form.addEventListener('submit', (event) => {
-        event.preventDefault();
-        form.reset();
-        open('thanks');
-      });
     });
   }
 </script>
@@ -155,9 +106,6 @@ const { thanks } = booking;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-32);
-  }
-  .booking__view[hidden] {
-    display: none;
   }
 
   .booking__header {

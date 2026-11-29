@@ -23,11 +23,29 @@ export const booking = {
   },
   consent: 'I agree with the processing\nof personal data',
   submit: 'Send request',
-  // Shown after a request is sent, from the dialog or from the Contact section
+  // Google Apps Script web app: writes the request to the sheet and sends it to Telegram.
+  // POST, Content-Type text/plain (no CORS preflight), JSON body.
+  endpoint:
+    'https://script.google.com/macros/s/AKfycbzw2hjhm31_Ma7QF1yLdLgMUGqENGn1pFdYAFQmN3u4UJ562pxlr9wkLG6sVVeqxHwI3g/exec',
+  // `service` in the request: which form it came from
+  sources: { popup: 'Booking popup', contact: 'Contact section' },
+  sending: 'Sending…',
+  errors: {
+    name: 'Please enter your name',
+    phone: 'Please enter a phone number, e.g. +380 12 345 67 89',
+    email: 'Please check the email address',
+    consent: 'Please agree to the processing of personal data',
+    send: 'Could not send the request. Please try again or call us.',
+  },
+  // Thank-you page (/thanks), opened after a request is sent
   thanks: {
     eyebrow: 'Request sent',
     title: 'Thank you!',
     description: 'We have received your request and will call you back within one working day.',
     back: 'Back to the site',
+    meta: {
+      title: 'Thank you — Frame Works',
+      description: 'We have received your request and will call you back within one working day.',
+    },
   },
 };
