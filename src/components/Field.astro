@@ -26,6 +26,8 @@ interface Props {
     dialog: string;
     prev: string;
     next: string;
+    time: string;
+    hours: number[];
     hint: string;
     weekdays: { short: string; full: string }[];
   };
@@ -101,7 +103,7 @@ const pickerId = `${id}-picker`;
 
   {
     type === 'date' && datepicker && (
-      <div class="field__date" data-datepicker>
+      <div class="field__date" data-datepicker data-hours={datepicker.hours.join(',')}>
         <input
           class="field__box text-body"
           id={id}

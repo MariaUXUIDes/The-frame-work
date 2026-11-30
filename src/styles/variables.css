@@ -373,6 +373,7 @@
   --text-calendar-month-line-height: 1.2;
   --calendar-day-height: 48px;
   --calendar-nav-size: 40px;
+  --calendar-time-height: 40px; /* Time Slot (Figma 785:147) */
   --calendar-outside-opacity: 0.6;
   --calendar-disabled-opacity: 0.35;
   --shadow-popover: 0 16px 40px color-mix(in srgb, var(--color-ink) 18%, transparent);

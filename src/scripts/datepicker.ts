@@ -1,14 +1,27 @@
 /*
  * Date picker for the "Preferred date" field (markup + styles: DatePicker.astro).
  *
- * - Opens from the calendar button, a click in the field, or ↓ / Alt+↓ in the field. The field still
- *   takes typed dates (DD.MM.YYYY); forms.ts checks them.
+ * - Opens from the calendar button, a click in the field, or ↓ in the field. The field still takes
+ *   typed dates (DD.MM.YYYY, HH:MM); forms.ts checks them.
+ * - Pick a day, then (optionally) an hour: the hours are the studio hours from the admin, one per hour
+ *   (data-hours). Picking a day keeps the calendar open for the hour; picking an hour closes it.
+ *   Hours already started today cannot be picked.
  * - Keyboard in the grid: arrows move a day / a week, Home / End — start / end of the week,
  *   Page Up / Page Down — month, Enter or Space picks, Esc closes (and does not close the popup).
  * - Past days and Sundays cannot be picked (dates.ts). Earlier months than the current one are not shown.
- * - Opens above the field when there is no room below it on the screen.
+ * - Opens above the field when it fits there and not below; otherwise below, scrolled into view.
  */
-import { formatDate, isBookable, isSameDay, parseDate, today } from './dates';
+import {
+  formatDate,
+  formatHour,
+  formatValue,
+  isBookableDay,
+  isBookableHour,
+  isSameDay,
+  parseValue,
+  readHours,
+  today,
+} from './dates';
 
 const LOCALE = 'en-GB';
 const monthTitle = new Intl.DateTimeFormat(LOCALE, { month: 'long', year: 'numeric' });
@@ -31,6 +44,8 @@ function setupDatepicker(root: HTMLElement) {
   const days = panel.querySelector<HTMLElement>('[data-datepicker-days]')!;
   const prev = panel.querySelector<HTMLButtonElement>('[data-datepicker-prev]')!;
   const next = panel.querySelector<HTMLButtonElement>('[data-datepicker-next]')!;
+  const times = panel.querySelector<HTMLElement>('[data-datepicker-times]')!;
+  const hours = readHours(root);
 
   let view = monthStart(today()); // the month on screen
   let active = today(); // the day that has the keyboard focus
@@ -45,9 +60,11 @@ function setupDatepicker(root: HTMLElement) {
     root.classList.toggle('field__date--open', open);
   };
 
+  const current = () => parseValue(input.value);
+
   function render() {
     const first = today();
-    const selected = parseDate(input.value);
+    const selected = current()?.date;
     title.textContent = monthTitle.format(view);
     prev.disabled = view <= monthStart(first);
 
@@ -75,7 +92,7 @@ function setupDatepicker(root: HTMLElement) {
           button.setAttribute('aria-current', 'date');
         }
         if (chosen) button.classList.add('datepicker__day--selected');
-        if (!isBookable(day)) button.setAttribute('aria-disabled', 'true');
+        if (!isBookableDay(day)) button.setAttribute('aria-disabled', 'true');
         cell.append(button);
         row.append(cell);
         day = addDays(day, 1);
@@ -83,6 +100,25 @@ function setupDatepicker(root: HTMLElement) {
       rows.push(row);
     } while (day.getMonth() === view.getMonth());
     days.replaceChildren(...rows);
+    renderTimes();
+  }
+
+  // Hour buttons: off until a day is picked, and for hours already started today
+  function renderTimes() {
+    const value = current();
+    const buttons = hours.map((hour) => {
+      const button = document.createElement('button');
+      const chosen = value?.hour === hour;
+      button.type = 'button';
+      button.className = 'datepicker__time';
+      button.textContent = formatHour(hour);
+      button.dataset.hour = String(hour);
+      button.setAttribute('aria-pressed', String(chosen));
+      if (chosen) button.classList.add('datepicker__time--selected');
+      button.disabled = !value || !isBookableHour(value.date, hour, hours);
+      return button;
+    });
+    times.replaceChildren(...buttons);
   }
 
   const focusActive = () => days.querySelector<HTMLButtonElement>('[tabindex="0"]')?.focus();
@@ -102,7 +138,8 @@ function setupDatepicker(root: HTMLElement) {
     const field = input.getBoundingClientRect();
     const height = panel.offsetHeight;
     const below = window.innerHeight - field.bottom;
-    if (below < height + 16 && field.top > below) panel.classList.add('datepicker--up');
+    // up only when it fits above in full: above the top of a scrolled popup there is nowhere to scroll
+    if (below < height + 16 && field.top >= height + 16) panel.classList.add('datepicker--up');
     // Still cut off (phones): scroll the page or the popup so the whole calendar shows
     const box = panel.getBoundingClientRect();
     if (box.bottom > window.innerHeight || box.top < 0) {
@@ -112,7 +149,7 @@ function setupDatepicker(root: HTMLElement) {
   }
 
   function open(focusGrid: boolean) {
-    const selected = parseDate(input.value);
+    const selected = current()?.date;
     active = selected && selected >= today() ? selected : today();
     view = monthStart(active);
     render();
@@ -129,11 +166,32 @@ function setupDatepicker(root: HTMLElement) {
     returnFocus?.focus();
   }
 
-  function pick(date: Date) {
-    if (!isBookable(date)) return;
-    input.value = formatDate(date);
+  const setValue = (value: string) => {
+    input.value = value;
     // lets forms.ts re-check the field
     input.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+
+  // A day: the calendar stays open for the hour; an hour that does not suit the new day is dropped
+  function pick(date: Date, fromKeyboard = false) {
+    if (!isBookableDay(date)) return;
+    const hour = current()?.hour ?? null;
+    setValue(formatValue(date, hour !== null && isBookableHour(date, hour, hours) ? hour : null));
+    active = date;
+    render();
+    if (fromKeyboard) {
+      // on to the hours: the chosen one, or the first free one
+      const target =
+        times.querySelector<HTMLButtonElement>('.datepicker__time--selected:not(:disabled)') ??
+        times.querySelector<HTMLButtonElement>('.datepicker__time:not(:disabled)');
+      (target ?? days.querySelector<HTMLButtonElement>('[tabindex="0"]'))?.focus();
+    }
+  }
+
+  function pickHour(hour: number) {
+    const date = current()?.date;
+    if (!date || !isBookableHour(date, hour, hours)) return;
+    setValue(formatValue(date, hour));
     close(input);
   }
 
@@ -171,6 +229,11 @@ function setupDatepicker(root: HTMLElement) {
     pick(new Date(year, month - 1, day));
   });
 
+  times.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.datepicker__time');
+    if (button?.dataset.hour && !button.disabled) pickHour(Number(button.dataset.hour));
+  });
+
   days.addEventListener('keydown', (event) => {
     const moves: Record<string, () => Date> = {
       ArrowLeft: () => addDays(active, -1),
@@ -187,7 +250,7 @@ function setupDatepicker(root: HTMLElement) {
       moveTo(moves[event.key]());
     } else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      pick(active);
+      pick(active, true);
     }
   });
 

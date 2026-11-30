@@ -1,8 +1,9 @@
 ---
 /*
  * Date Picker — Figma component (node 783:263), days = "Calendar Day" (783:261)
- * Panel under the Preferred date field: month with arrows, weekdays (Monday first), day grid, hint.
- * Days are drawn by src/scripts/datepicker.ts. Today has a brass outline, the chosen day a brass
+ * Panel under the Preferred date field: month with arrows, weekdays (Monday first), day grid,
+ * hourly times ("Time Slot" 785:147, the studio hours from the admin), hint.
+ * Days and times are drawn by src/scripts/datepicker.ts. Today has a brass outline, the chosen day a brass
  * fill; past days and Sundays cannot be picked. Opens upward when there is no room below.
  */
 import arrow from '../assets/icons/arrow-right.svg';
@@ -13,6 +14,7 @@ interface Props {
     dialog: string;
     prev: string;
     next: string;
+    time: string;
     hint: string;
     weekdays: { short: string; full: string }[];
   };
@@ -46,6 +48,11 @@ const { id, labels } = Astro.props;
     </thead>
     <tbody data-datepicker-days></tbody>
   </table>
+
+  <div class="datepicker__times">
+    <p class="datepicker__label text-label-caps" id={`${id}-time`}>{labels.time}</p>
+    <div class="datepicker__slots" role="group" aria-labelledby={`${id}-time`} data-datepicker-times></div>
+  </div>
 
   <p class="datepicker__hint text-body-sm">{labels.hint}</p>
 </div>
@@ -185,6 +192,63 @@ const { id, labels } = Astro.props;
     cursor: default;
   }
 
+  /* Time: thin line above, five hours per row */
+  .datepicker__times {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding-top: var(--space-16);
+    border-top: 1px solid var(--color-border-default);
+  }
+
+  .datepicker__label {
+    color: var(--color-text-secondary);
+  }
+
+  .datepicker__slots {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-8);
+  }
+
+  /* Time Slot */
+  .datepicker :global(.datepicker__time) {
+    height: var(--calendar-time-height);
+    padding: 0;
+    border: 1px solid var(--color-border-default);
+    background: none;
+    color: var(--color-text-primary);
+    font-family: var(--text-body-family);
+    font-size: var(--text-body-size);
+    font-variant-numeric: lining-nums;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .datepicker :global(.datepicker__time:hover:not(:disabled)) {
+    border-color: var(--color-bg-surface);
+    background: var(--color-bg-surface);
+  }
+
+  .datepicker :global(.datepicker__time:focus-visible) {
+    outline: 1px solid var(--color-accent-default);
+    outline-offset: 2px;
+  }
+
+  .datepicker :global(.datepicker__time--selected) {
+    border-color: var(--color-accent-default);
+    background: var(--color-accent-default);
+    color: var(--color-accent-on-accent);
+    font-weight: var(--text-button-weight);
+  }
+
+  .datepicker :global(.datepicker__time:disabled) {
+    opacity: var(--calendar-disabled-opacity);
+    cursor: default;
+  }
+
   .datepicker__hint {
     color: var(--color-text-secondary);
   }
@@ -192,6 +256,10 @@ const { id, labels } = Astro.props;
   @media (max-width: 768px) {
     .datepicker {
       padding: var(--space-16);
+    }
+
+    .datepicker :global(.datepicker__time) {
+      font-size: var(--text-body-sm-size);
     }
   }
 </style>
