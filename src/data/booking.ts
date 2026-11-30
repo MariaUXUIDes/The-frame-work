@@ -21,6 +21,23 @@ export const booking = {
     },
     comment: { label: 'Comment', placeholder: 'Tell us about your project' },
   },
+  // Date picker under "Preferred date" (Figma: component "Date Picker" 783:263, "Calendar Day" 783:261)
+  datepicker: {
+    open: 'Choose a date',
+    dialog: 'Choose a preferred date',
+    prev: 'Previous month',
+    next: 'Next month',
+    hint: 'The studio is closed on Sundays',
+    weekdays: [
+      { short: 'Mo', full: 'Monday' },
+      { short: 'Tu', full: 'Tuesday' },
+      { short: 'We', full: 'Wednesday' },
+      { short: 'Th', full: 'Thursday' },
+      { short: 'Fr', full: 'Friday' },
+      { short: 'Sa', full: 'Saturday' },
+      { short: 'Su', full: 'Sunday' },
+    ],
+  },
   consent: 'I agree with the processing\nof personal data',
   submit: 'Send request',
   // Google Apps Script web app: writes the request to the sheet and sends it to Telegram.
@@ -34,6 +51,7 @@ export const booking = {
     name: 'Please enter your name',
     phone: 'Please enter a phone number, e.g. +380 12 345 67 89',
     email: 'Please check the email address',
+    date: 'Please pick a date from today on, Monday to Saturday (DD.MM.YYYY)',
     consent: 'Please agree to the processing of personal data',
     send: 'Could not send the request. Please try again or call us.',
   },

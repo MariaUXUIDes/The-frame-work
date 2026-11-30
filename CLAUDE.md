@@ -27,7 +27,8 @@ src/
     fonts.css      @fontsource imports
     global.css     reset + text-style utility classes; imports fonts + variables
   scripts/      client scripts (reveal.ts — scroll reveal, counter.ts — running number,
-                marquee.ts — looping photo strip, forms.ts — form checks and sending)
+                marquee.ts — looping photo strip, forms.ts — form checks and sending,
+                datepicker.ts + dates.ts — calendar for the Preferred date field)
   assets/images/  images processed by astro:assets (photos not editable in the admin)
 content/        JSON edited in the Pages CMS admin (.pages.yml): hero, facts, services, portfolio,
                 advantages, contacts, seo. src/data/*.ts read them and add the fixed texts.

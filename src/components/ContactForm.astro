@@ -1,7 +1,7 @@
 ---
 /*
  * Contact Form — Figma component (node 262:357)
- * Field instances (Input ×4, Select, Textarea), consent Checkbox and Primary Send button.
+ * Field instances (Input ×3, Date with the Date Picker, Select, Textarea), consent Checkbox and Primary Send button.
  * Sending, checks and the spam trap: src/scripts/forms.ts. After a request is sent the browser
  * goes to the thank-you page (/thanks).
  */
@@ -48,7 +48,14 @@ const { fields, errors } = booking;
     placeholder={fields.email.placeholder}
     autocomplete="email"
   />
-  <Field idPrefix={idPrefix} name="date" label={fields.date.label} placeholder={fields.date.placeholder} />
+  <Field
+    idPrefix={idPrefix}
+    name="date"
+    type="date"
+    label={fields.date.label}
+    placeholder={fields.date.placeholder}
+    datepicker={booking.datepicker}
+  />
   <Field idPrefix={idPrefix} name="type" type="select" label={fields.type.label} options={fields.type.options} />
   <Field idPrefix={idPrefix} name="comment" type="textarea" label={fields.comment.label} placeholder={fields.comment.placeholder} />
 

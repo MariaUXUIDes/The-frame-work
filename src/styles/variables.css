@@ -365,6 +365,19 @@
   --button-line-duration: 0.3s;
   --button-fill-duration: 0.4s;
 
+  /* Date Picker (Figma 783:263): panel under the Preferred date field. Month — Playfair SemiBold 20;
+   * days 48 high; days of the next / previous month at 60%, past days and Sundays at 35% */
+  --text-calendar-month-family: var(--font-heading);
+  --text-calendar-month-weight: 600;
+  --text-calendar-month-size: 20px;
+  --text-calendar-month-line-height: 1.2;
+  --calendar-day-height: 48px;
+  --calendar-nav-size: 40px;
+  --calendar-outside-opacity: 0.6;
+  --calendar-disabled-opacity: 0.35;
+  --shadow-popover: 0 16px 40px color-mix(in srgb, var(--color-ink) 18%, transparent);
+  --z-popover: 10;
+
   /* Menu link underline (hover) */
   --underline-thickness: 2px;
   --underline-duration: 0.4s;

@@ -1,15 +1,18 @@
 ---
 /*
  * Field — Figma component (node 122:55)
- * Types: Input, Select (with chevron), Textarea. Focus state uses the brass border.
+ * Types: Input, Select (with chevron), Textarea, Date (calendar button + Date Picker panel).
+ * Focus state uses the brass border.
  * Error state (not in Figma yet): rust border + message under the box (src/scripts/forms.ts).
  */
 import chevron from '../assets/icons/chevron.svg';
+import calendar from '../assets/icons/calendar.svg';
+import DatePicker from './DatePicker.astro';
 
 interface Props {
   label: string;
   name: string;
-  type?: 'input' | 'select' | 'textarea';
+  type?: 'input' | 'select' | 'textarea' | 'date';
   inputType?: 'text' | 'tel' | 'email';
   placeholder?: string;
   options?: string[];
@@ -17,6 +20,15 @@ interface Props {
   autocomplete?: string;
   /** Prefix for the element id — keeps ids unique when the form appears twice on a page */
   idPrefix?: string;
+  /** Texts of the date picker (type="date") */
+  datepicker?: {
+    open: string;
+    dialog: string;
+    prev: string;
+    next: string;
+    hint: string;
+    weekdays: { short: string; full: string }[];
+  };
 }
 
 const {
@@ -29,9 +41,11 @@ const {
   required = false,
   autocomplete,
   idPrefix = 'field',
+  datepicker,
 } = Astro.props;
 const id = `${idPrefix}-${name}`;
 const errorId = `${id}-error`;
+const pickerId = `${id}-picker`;
 ---
 
 <div class="field">
@@ -85,8 +99,45 @@ const errorId = `${id}-error`;
     )
   }
 
+  {
+    type === 'date' && datepicker && (
+      <div class="field__date" data-datepicker>
+        <input
+          class="field__box text-body"
+          id={id}
+          name={name}
+          type="text"
+          inputmode="numeric"
+          placeholder={placeholder}
+          required={required}
+          autocomplete="off"
+          aria-describedby={errorId}
+          aria-haspopup="dialog"
+          aria-controls={pickerId}
+          aria-expanded="false"
+        />
+        <button
+          class="field__date-toggle"
+          type="button"
+          aria-label={datepicker.open}
+          aria-haspopup="dialog"
+          aria-controls={pickerId}
+          aria-expanded="false"
+          data-datepicker-toggle
+        >
+          <img src={calendar.src} width={calendar.width} height={calendar.height} alt="" />
+        </button>
+        <DatePicker id={pickerId} labels={datepicker} />
+      </div>
+    )
+  }
+
   <p class="field__error text-body-sm" id={errorId} hidden></p>
 </div>
+
+<script>
+  import '../scripts/datepicker';
+</script>
 
 <style>
   .field {
@@ -144,6 +195,41 @@ const errorId = `${id}-error`;
     appearance: none;
     padding-right: calc(var(--space-16) + var(--space-24) + var(--space-12));
     cursor: pointer;
+  }
+
+  /* Date: calendar button inside the box on the right (Figma Field Type=Date) */
+  .field__date {
+    position: relative;
+  }
+
+  .field__date .field__box {
+    padding-right: calc(var(--space-16) + var(--space-24) + var(--space-12));
+  }
+
+  /* While the calendar is open the field keeps the Focus look */
+  .field__date--open .field__box {
+    border-color: var(--color-accent-default);
+  }
+
+  .field__date-toggle {
+    position: absolute;
+    top: 50%;
+    right: var(--space-8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-40);
+    height: var(--space-40);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transform: translateY(-50%);
+  }
+
+  .field__date-toggle:focus-visible {
+    outline: 1px solid var(--color-accent-default);
+    outline-offset: -4px;
   }
 
   /* Arrow from the UI kit, turned to point down (rotate 90° in Figma) */

@@ -1,0 +1,197 @@
+---
+/*
+ * Date Picker — Figma component (node 783:263), days = "Calendar Day" (783:261)
+ * Panel under the Preferred date field: month with arrows, weekdays (Monday first), day grid, hint.
+ * Days are drawn by src/scripts/datepicker.ts. Today has a brass outline, the chosen day a brass
+ * fill; past days and Sundays cannot be picked. Opens upward when there is no room below.
+ */
+import arrow from '../assets/icons/arrow-right.svg';
+
+interface Props {
+  id: string;
+  labels: {
+    dialog: string;
+    prev: string;
+    next: string;
+    hint: string;
+    weekdays: { short: string; full: string }[];
+  };
+}
+
+const { id, labels } = Astro.props;
+---
+
+<div class="datepicker" id={id} role="dialog" aria-label={labels.dialog} hidden data-datepicker-panel>
+  <div class="datepicker__head">
+    <button class="datepicker__nav datepicker__nav--prev" type="button" aria-label={labels.prev} data-datepicker-prev>
+      <img src={arrow.src} width={arrow.width} height={arrow.height} alt="" />
+    </button>
+    <p class="datepicker__month" id={`${id}-month`} aria-live="polite" data-datepicker-month></p>
+    <button class="datepicker__nav" type="button" aria-label={labels.next} data-datepicker-next>
+      <img src={arrow.src} width={arrow.width} height={arrow.height} alt="" />
+    </button>
+  </div>
+
+  <table class="datepicker__grid" role="grid" aria-labelledby={`${id}-month`}>
+    <thead>
+      <tr>
+        {
+          labels.weekdays.map((day) => (
+            <th class="datepicker__weekday text-label-caps" scope="col" abbr={day.full}>
+              {day.short}
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    <tbody data-datepicker-days></tbody>
+  </table>
+
+  <p class="datepicker__hint text-body-sm">{labels.hint}</p>
+</div>
+
+<style>
+  .datepicker {
+    position: absolute;
+    top: calc(100% + var(--space-8));
+    left: 0;
+    z-index: var(--z-popover);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    width: 100%;
+    padding: var(--space-24);
+    border: 1px solid var(--color-accent-default);
+    background: var(--color-bg-primary);
+    box-shadow: var(--shadow-popover);
+    color: var(--color-text-primary);
+  }
+
+  .datepicker[hidden] {
+    display: none;
+  }
+
+  /* Not enough room under the field: open above it */
+  .datepicker--up {
+    top: auto;
+    bottom: calc(100% + var(--space-8));
+  }
+
+  .datepicker__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .datepicker__month {
+    font-family: var(--text-calendar-month-family);
+    font-weight: var(--text-calendar-month-weight);
+    font-size: var(--text-calendar-month-size);
+    line-height: var(--text-calendar-month-line-height);
+  }
+
+  .datepicker__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--calendar-nav-size);
+    height: var(--calendar-nav-size);
+    border: 1px solid var(--color-border-default);
+    background: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+  }
+
+  .datepicker__nav--prev img {
+    transform: scaleX(-1);
+  }
+
+  .datepicker__nav:hover:not(:disabled) {
+    border-color: var(--color-accent-default);
+  }
+
+  .datepicker__nav:disabled {
+    opacity: var(--calendar-disabled-opacity);
+    cursor: default;
+  }
+
+  .datepicker__grid {
+    border-collapse: separate;
+    border-spacing: var(--space-4);
+    margin: calc(var(--space-4) * -1);
+    width: calc(100% + var(--space-8));
+    table-layout: fixed;
+  }
+
+  .datepicker__weekday {
+    padding-bottom: var(--space-12);
+    color: var(--color-text-secondary);
+    font-weight: inherit;
+    text-align: center;
+  }
+
+  .datepicker__grid td {
+    padding: 0;
+  }
+
+  /* Calendar Day */
+  .datepicker :global(.datepicker__day) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: var(--calendar-day-height);
+    padding: 0;
+    border: 1px solid transparent;
+    background: none;
+    color: var(--color-text-primary);
+    font-family: var(--text-body-family);
+    font-size: var(--text-body-size);
+    font-variant-numeric: lining-nums;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .datepicker :global(.datepicker__day:hover) {
+    background: var(--color-bg-surface);
+  }
+
+  .datepicker :global(.datepicker__day:focus-visible) {
+    outline: 1px solid var(--color-accent-default);
+    outline-offset: 2px;
+  }
+
+  .datepicker :global(.datepicker__day--outside) {
+    opacity: var(--calendar-outside-opacity);
+  }
+
+  .datepicker :global(.datepicker__day--today) {
+    border-color: var(--color-accent-default);
+    font-weight: var(--text-button-weight);
+  }
+
+  .datepicker :global(.datepicker__day--selected) {
+    border-color: var(--color-accent-default);
+    background: var(--color-accent-default);
+    color: var(--color-accent-on-accent);
+    font-weight: var(--text-button-weight);
+  }
+
+  .datepicker :global(.datepicker__day[aria-disabled='true']) {
+    opacity: var(--calendar-disabled-opacity);
+    background: none;
+    cursor: default;
+  }
+
+  .datepicker__hint {
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 768px) {
+    .datepicker {
+      padding: var(--space-16);
+    }
+  }
+</style>

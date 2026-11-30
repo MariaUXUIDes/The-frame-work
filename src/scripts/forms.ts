@@ -1,7 +1,8 @@
 /*
  * Contact forms (booking popup + Contact section) → Google Apps Script → thank-you page.
  *
- * - Checks the fields before sending: name, phone (10–15 digits), email if filled in, consent.
+ * - Checks the fields before sending: name, phone (10–15 digits), email and date if filled in
+ *   (a real DD.MM.YYYY date from today on, not a Sunday — dates.ts), consent.
  *   Messages appear under the fields; the first wrong field gets the focus.
  * - Spam trap: the hidden "website" field goes to the script, which drops requests where it is filled.
  * - POST with Content-Type text/plain: a "simple" request, so the browser sends no CORS preflight
@@ -10,14 +11,20 @@
  * - On success the browser goes to /thanks; on failure a message appears under the button.
  */
 import { withBase } from '../utils/url';
+import { isBookable, parseDate } from './dates';
 
-type Errors = Record<'name' | 'phone' | 'email' | 'consent' | 'send', string>;
+type Errors = Record<'name' | 'phone' | 'email' | 'date' | 'consent' | 'send', string>;
 
 const TIMEOUT = 15000;
 const THANKS_URL = withBase('/thanks/');
 
 const digits = (value: string) => value.replace(/\D/g, '').length;
 const isPhone = (value: string) => /^[+\d\s()\-.]+$/.test(value) && digits(value) >= 10 && digits(value) <= 15;
+const isDate = (value: string) => {
+  if (!value) return true; // the date is optional
+  const date = parseDate(value);
+  return !!date && isBookable(date);
+};
 
 function setError(control: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement, message: string) {
   control.setAttribute('aria-invalid', message ? 'true' : 'false');
@@ -49,6 +56,7 @@ function setupForm(form: HTMLFormElement) {
       [field('name'), field('name').value.trim().length >= 2 ? '' : errors.name],
       [field('phone'), isPhone(field('phone').value.trim()) ? '' : errors.phone],
       [field('email'), field('email').validity.typeMismatch ? errors.email : ''],
+      [field('date'), isDate(field('date').value) ? '' : errors.date],
     ];
     let first: HTMLInputElement | null = null;
     for (const [control, message] of checks) {
