@@ -13,6 +13,8 @@ import { withBase } from '../utils/url';
 export const block1 = {
   logo: 'Fw',
   menuLabel: 'Open menu',
+  // small caption under the wave on the top-right menu button (mobile only)
+  menuCaption: 'Menu',
   menuToggleLabel: 'Open navigation',
   // Full-screen menu (Figma "Mobile Menu — Open", 281:561)
   menu: { label: 'Menu', closeLabel: 'Close menu', brand: 'The Frame Works' },

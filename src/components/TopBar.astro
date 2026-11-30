@@ -1,9 +1,10 @@
 ---
 /*
  * Top Bar — Figma component set "Top Bar" (node 277:114)
- * Breakpoint=Desktop: Fw monogram, nav links (Show Nav), menu button in viewfinder corners.
- * Breakpoint=Mobile (≤ 768px): menu icon on the left, Fw centred, menu button on the right.
- * Both menu buttons open the full-screen menu (MobileMenu.astro).
+ * Breakpoint=Desktop: Fw monogram, nav links (Show Nav), wave mark in viewfinder corners. The nav is
+ * on screen, so the mark is only decoration: it opens nothing.
+ * Breakpoint=Mobile (≤ 768px): the nav hides, so the menu icon on the left and the mark on the right
+ * (now with a small "Menu" caption) both open the full-screen menu (MobileMenu.astro).
  */
 import menuIcon from '../assets/icons/menu-icon.svg';
 import menuFrame from '../assets/icons/menu-button.svg';
@@ -18,11 +19,12 @@ interface NavLink {
 interface Props {
   logo: string;
   menuLabel: string;
+  menuCaption: string;
   menuToggleLabel: string;
   nav?: NavLink[];
 }
 
-const { logo, menuLabel, menuToggleLabel, nav = [] } = Astro.props;
+const { logo, menuLabel, menuCaption, menuToggleLabel, nav = [] } = Astro.props;
 const slot = `--slot-w: ${menuFrame.width}px; --slot-h: ${menuFrame.height}px`;
 ---
 
@@ -58,6 +60,13 @@ const slot = `--slot-w: ${menuFrame.width}px; --slot-h: ${menuFrame.height}px`;
     )
   }
 
+  <!-- Desktop + tablet: the same mark, but not a button (the nav links are already on screen) -->
+  <div class="top-bar__mark" aria-hidden="true" style={slot}>
+    <img class="top-bar__frame" src={menuFrame.src} width={menuFrame.width} height={menuFrame.height} alt="" />
+    <img src={menuIcon.src} width={menuIcon.width} height={menuIcon.height} alt="" />
+  </div>
+
+  <!-- Mobile only: the mark opens the menu and says so -->
   <button
     class="top-bar__menu"
     type="button"
@@ -69,6 +78,7 @@ const slot = `--slot-w: ${menuFrame.width}px; --slot-h: ${menuFrame.height}px`;
   >
     <img class="top-bar__frame" src={menuFrame.src} width={menuFrame.width} height={menuFrame.height} alt="" />
     <img src={menuIcon.src} width={menuIcon.width} height={menuIcon.height} alt="" />
+    <span class="top-bar__caption text-body-sm">{menuCaption}</span>
   </button>
 </div>
 
@@ -102,6 +112,7 @@ const slot = `--slot-w: ${menuFrame.width}px; --slot-h: ${menuFrame.height}px`;
   }
 
   .top-bar__toggle,
+  .top-bar__mark,
   .top-bar__menu {
     position: relative;
     width: var(--slot-w);
@@ -113,8 +124,27 @@ const slot = `--slot-w: ${menuFrame.width}px; --slot-h: ${menuFrame.height}px`;
     cursor: pointer;
   }
 
+  .top-bar__mark,
   .top-bar__menu {
     justify-content: center;
+  }
+
+  .top-bar__mark {
+    cursor: default;
+  }
+
+  /* Wave over a small caption, both centred in the frame */
+  .top-bar__menu {
+    display: none;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: 0;
+    color: inherit;
+  }
+
+  .top-bar__menu:hover .top-bar__caption,
+  .top-bar__menu:focus-visible .top-bar__caption {
+    color: var(--color-accent-hover);
   }
 
   /* Icon sits on the left edge of its slot (Figma: align left) */
@@ -130,10 +160,12 @@ const slot = `--slot-w: ${menuFrame.width}px; --slot-h: ${menuFrame.height}px`;
 
   /* ── Breakpoint=Mobile ─────────────────────────────────────────────── */
   @media (max-width: 768px) {
-    .top-bar__toggle {
+    .top-bar__toggle,
+    .top-bar__menu {
       display: flex;
     }
 
+    .top-bar__mark,
     .top-bar__nav {
       display: none;
     }
