@@ -4,7 +4,7 @@
  * Breakpoint=Desktop: Fw monogram, nav links (Show Nav), wave mark in viewfinder corners. The nav is
  * on screen, so the mark is only decoration: it opens nothing.
  * Breakpoint=Mobile (≤ 768px): the nav hides, so the menu icon on the left and the mark on the right
- * (now with a small "Menu" caption) both open the full-screen menu (MobileMenu.astro).
+ * both open the full-screen menu (MobileMenu.astro).
  */
 import menuIcon from '../assets/icons/menu-icon.svg';
 import menuFrame from '../assets/icons/menu-button.svg';
@@ -19,12 +19,11 @@ interface NavLink {
 interface Props {
   logo: string;
   menuLabel: string;
-  menuCaption: string;
   menuToggleLabel: string;
   nav?: NavLink[];
 }
 
-const { logo, menuLabel, menuCaption, menuToggleLabel, nav = [] } = Astro.props;
+const { logo, menuLabel, menuToggleLabel, nav = [] } = Astro.props;
 const slot = `--slot-w: ${menuFrame.width}px; --slot-h: ${menuFrame.height}px`;
 ---
 
@@ -66,7 +65,7 @@ const slot = `--slot-w: ${menuFrame.width}px; --slot-h: ${menuFrame.height}px`;
     <img src={menuIcon.src} width={menuIcon.width} height={menuIcon.height} alt="" />
   </div>
 
-  <!-- Mobile only: the mark opens the menu and says so -->
+  <!-- Mobile only: the mark also opens the menu -->
   <button
     class="top-bar__menu"
     type="button"
@@ -78,7 +77,6 @@ const slot = `--slot-w: ${menuFrame.width}px; --slot-h: ${menuFrame.height}px`;
   >
     <img class="top-bar__frame" src={menuFrame.src} width={menuFrame.width} height={menuFrame.height} alt="" />
     <img src={menuIcon.src} width={menuIcon.width} height={menuIcon.height} alt="" />
-    <span class="top-bar__caption">{menuCaption}</span>
   </button>
 </div>
 
@@ -133,28 +131,11 @@ const slot = `--slot-w: ${menuFrame.width}px; --slot-h: ${menuFrame.height}px`;
     cursor: default;
   }
 
-  /* The wave stays in the middle of the frame, as on desktop; the caption sits
-     low, between the bottom corners */
+  /* The wave stays in the middle of the frame, as on desktop */
   .top-bar__menu {
     display: none;
     padding: 0;
     color: inherit;
-  }
-
-  .top-bar__caption {
-    position: absolute;
-    bottom: var(--space-4);
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: var(--text-body-sm-family);
-    font-weight: var(--text-body-sm-weight);
-    font-size: var(--text-menu-caption-size);
-    line-height: var(--text-menu-caption-line-height);
-  }
-
-  .top-bar__menu:hover .top-bar__caption,
-  .top-bar__menu:focus-visible .top-bar__caption {
-    color: var(--color-accent-hover);
   }
 
   /* Icon sits on the left edge of its slot (Figma: align left) */
