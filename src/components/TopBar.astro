@@ -78,7 +78,7 @@ const slot = `--slot-w: ${menuFrame.width}px; --slot-h: ${menuFrame.height}px`;
   >
     <img class="top-bar__frame" src={menuFrame.src} width={menuFrame.width} height={menuFrame.height} alt="" />
     <img src={menuIcon.src} width={menuIcon.width} height={menuIcon.height} alt="" />
-    <span class="top-bar__caption text-body-sm">{menuCaption}</span>
+    <span class="top-bar__caption">{menuCaption}</span>
   </button>
 </div>
 
@@ -133,13 +133,23 @@ const slot = `--slot-w: ${menuFrame.width}px; --slot-h: ${menuFrame.height}px`;
     cursor: default;
   }
 
-  /* Wave over a small caption, both centred in the frame */
+  /* The wave stays in the middle of the frame, as on desktop; the caption sits
+     low, between the bottom corners */
   .top-bar__menu {
     display: none;
-    flex-direction: column;
-    gap: var(--space-4);
     padding: 0;
     color: inherit;
+  }
+
+  .top-bar__caption {
+    position: absolute;
+    bottom: var(--space-4);
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--text-body-sm-family);
+    font-weight: var(--text-body-sm-weight);
+    font-size: var(--text-menu-caption-size);
+    line-height: var(--text-menu-caption-line-height);
   }
 
   .top-bar__menu:hover .top-bar__caption,

@@ -200,6 +200,9 @@
   --text-menu-link-size: 56px;
   --text-menu-link-line-height: 1.1;
   --text-menu-link-letter-spacing: -0.01em;
+  /* "Menu" caption inside the top-right viewfinder (mobile), between the bottom corners */
+  --text-menu-caption-size: 11px;
+  --text-menu-caption-line-height: 1;
 
   /* Body/Large — Syne Regular 20 / 150% */
   --text-body-lg-family: var(--font-body);
