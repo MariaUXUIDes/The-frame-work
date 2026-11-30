@@ -13,6 +13,7 @@
   --color-golden-light: #f0c27e;
   --color-graphite: #2b2520;
   --color-ink: #0e0c0a;
+  --color-white: #ffffff; /* only for light glare over photos */
   /* not in Figma yet: form errors. Rust from the warm palette, 5.6:1 on cream */
   --color-rust: #9a3b28;
 
@@ -355,6 +356,27 @@
   /* List Item (What you get) */
   --list-item-muted-opacity: 0.4;
   --list-item-hover-duration: 0.3s;
+
+  /* Service Row photo hover (from Uiverse.io by zeeshan_2112): the photo tilts in 3D, a light
+   * glare runs across it, a shadow with a brass glow appears; press tilts it further */
+  --service-photo-perspective: 1000px;
+  --service-photo-tilt: rotateX(5deg) rotateY(-10deg) scale(1.02);
+  --service-photo-press: rotateX(15deg) rotateY(-5deg) scale(0.98);
+  --service-photo-duration: 0.6s;
+  --service-photo-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --service-photo-shadow:
+    20px 20px 40px color-mix(in srgb, var(--color-ink) 45%, transparent),
+    -5px -5px 20px color-mix(in srgb, var(--color-accent-default) 50%, transparent);
+  --service-photo-glare: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 40%,
+    color-mix(in srgb, var(--color-white) 10%, transparent) 45%,
+    color-mix(in srgb, var(--color-white) 30%, transparent) 50%,
+    color-mix(in srgb, var(--color-white) 10%, transparent) 55%,
+    transparent 60%,
+    transparent 100%
+  );
 
   /* Project Card hover */
   --project-hover-duration: 0.3s;

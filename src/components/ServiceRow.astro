@@ -51,7 +51,11 @@ const { index, title, description, duration, price, images, button } = Astro.pro
   <div class="service__images">
     {
       images.map((image) => (
-        <img class="service__image" src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+        <span class="service__photo">
+          <span class="service__frame">
+            <img class="service__image" src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+          </span>
+        </span>
       ))
     }
   </div>
@@ -144,10 +148,67 @@ const { index, title, description, duration, price, images, button } = Astro.pro
     justify-content: flex-end;
     gap: var(--space-8);
   }
-  .service__image {
+  .service__photo {
     width: var(--layout-service-image-width);
     height: var(--layout-service-image-height);
+    perspective: var(--service-photo-perspective);
+  }
+  .service__frame {
+    position: relative;
+    display: block;
+    height: 100%;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition:
+      transform var(--service-photo-duration) var(--service-photo-ease),
+      box-shadow var(--service-photo-duration) ease;
+  }
+  .service__image {
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+  }
+
+  /*
+   * Photo hover — from Uiverse.io by zeeshan_2112 - https://uiverse.io/zeeshan_2112/shy-rattlesnake-3
+   * MIT License, Copyright (c) zeeshan_2112 (zeeshan khan)
+   * Only the hover motion of the ticket: 3D tilt, shadow with a glow, glare running across.
+   */
+  .service__frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--service-photo-glare);
+    background-size: 250% 250%;
+    background-position: 100% 100%;
+    mix-blend-mode: overlay;
+    transition: background-position var(--service-photo-duration) var(--service-photo-ease);
+  }
+
+  @media (hover: hover) {
+    .service__photo:hover .service__frame {
+      transform: var(--service-photo-tilt);
+      box-shadow: var(--service-photo-shadow);
+    }
+    .service__photo:hover .service__frame::after {
+      background-position: 0% 0%;
+    }
+    .service__photo:active .service__frame {
+      transform: var(--service-photo-press);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service__frame,
+    .service__frame::after {
+      transition: none;
+    }
+    .service__photo:hover .service__frame,
+    .service__photo:active .service__frame {
+      transform: none;
+    }
   }
 
   /* ── Tablet: the 73px title no longer fits next to the other columns ── */
@@ -197,7 +258,7 @@ const { index, title, description, duration, price, images, button } = Astro.pro
       align-items: center;
       justify-content: space-between;
     }
-    .service__image {
+    .service__photo {
       flex: 1;
       min-width: 0;
       width: auto;
