@@ -13,7 +13,7 @@
   --color-golden-light: #f0c27e;
   --color-graphite: #2b2520;
   --color-ink: #0e0c0a;
-  --color-white: #ffffff; /* only for light glare over photos */
+  --color-white: #ffffff; /* only for light glare / shine over photos */
   /* not in Figma yet: form errors. Rust from the warm palette, 5.6:1 on cream */
   --color-rust: #9a3b28;
 
@@ -377,6 +377,23 @@
     transparent 60%,
     transparent 100%
   );
+
+  /* Advantages photo hover (from Uiverse.io by MuhammadHasann): the photo grows a little, a slanted
+   * light stripe runs across it from right to left; pressed, it moves down */
+  --bento-shot-scale: 1.02;
+  --bento-shot-press: 5%;
+  --bento-shot-duration: 0.3s;
+  --bento-shot-ease: ease;
+  --bento-shine-width: 13%; /* 25px on the 190px card */
+  --bento-shine-height: 151%; /* 400px on the 265px card */
+  --bento-shine-top: -15%;
+  --bento-shine-start: 150%;
+  --bento-shine-end: -100%;
+  --bento-shine-angle: 25deg;
+  --bento-shine-color: color-mix(in srgb, var(--color-white) 16%, transparent);
+  --bento-shine-glow: 0 0 15px 2px color-mix(in srgb, var(--color-white) 26%, transparent);
+  --bento-shine-duration: 1s;
+  --bento-shine-ease: cubic-bezier(0.78, 0.02, 0.5, 0.77);
 
   /* Project Card hover */
   --project-hover-duration: 0.3s;

@@ -39,20 +39,32 @@ const photoWidths = [400, 800, 1200];
           {advantages.list.map((label, i) => <ListItem label={label} state={i === 0 ? 'active' : 'muted'} />)}
         </ul>
       </div>
-      <Image
-        class="bento__photo bento__photo--studio" data-reveal-item
-        src={images.studio.src}
-        alt={images.studio.alt}
-        widths={photoWidths}
-        sizes="(max-width: 768px) 100vw, (min-width: 1441px) calc(368px + (100vw - 1440px) / 2), 368px"
-        style={`--photo-position: ${images.studio.position}; --photo-position-mobile: ${images.studio.positionMobile}`}
-      />
+      <div class="bento__shot bento__shot--studio" data-reveal-item>
+        <div class="bento__frame">
+          <Image
+            class="bento__photo bento__photo--studio"
+            src={images.studio.src}
+            alt={images.studio.alt}
+            widths={photoWidths}
+            sizes="(max-width: 768px) 100vw, (min-width: 1441px) calc(368px + (100vw - 1440px) / 2), 368px"
+            style={`--photo-position: ${images.studio.position}; --photo-position-mobile: ${images.studio.positionMobile}`}
+          />
+        </div>
+      </div>
     </div>
 
     <div class="bento__column bento__column--center">
       <div class="bento__image-row">
-        <Image class="bento__photo" data-reveal-item src={images.set.src} alt={images.set.alt} widths={photoWidths} sizes="(max-width: 768px) 50vw, 25vw" />
-        <Image class="bento__photo" data-reveal-item src={images.product.src} alt={images.product.alt} widths={photoWidths} sizes="(max-width: 768px) 50vw, 25vw" />
+        <div class="bento__shot" data-reveal-item>
+          <div class="bento__frame">
+            <Image class="bento__photo" src={images.set.src} alt={images.set.alt} widths={photoWidths} sizes="(max-width: 768px) 50vw, 25vw" />
+          </div>
+        </div>
+        <div class="bento__shot" data-reveal-item>
+          <div class="bento__frame">
+            <Image class="bento__photo" src={images.product.src} alt={images.product.alt} widths={photoWidths} sizes="(max-width: 768px) 50vw, 25vw" />
+          </div>
+        </div>
       </div>
       <div class="bento__panel" data-reveal-item>
         <div class="bento__texts text-body-sm">
@@ -65,13 +77,17 @@ const photoWidths = [400, 800, 1200];
       </p>
     </div>
 
-    <Image
-      class="bento__photo bento__photo--tall" data-reveal-item
-      src={images.tall.src}
-      alt={images.tall.alt}
-      widths={photoWidths}
-      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 416px"
-    />
+    <div class="bento__shot bento__shot--tall" data-reveal-item>
+      <div class="bento__frame">
+        <Image
+          class="bento__photo"
+          src={images.tall.src}
+          alt={images.tall.alt}
+          widths={photoWidths}
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 416px"
+        />
+      </div>
+    </div>
   </div>
 </section>
 
@@ -118,13 +134,68 @@ const photoWidths = [400, 800, 1200];
     object-fit: cover;
     object-position: var(--photo-position, 50% 50%);
   }
-  .bento__photo--studio {
+
+  /* Photo slot: size in the bento and the scroll reveal; the frame inside takes the hover below
+     (two layers, so the hover transition does not fight the reveal's transform) */
+  .bento__frame {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    transition: transform var(--bento-shot-duration) var(--bento-shot-ease);
+  }
+  .bento__shot--studio {
     flex-shrink: 0;
     height: var(--layout-bento-studio-height);
   }
-  .bento__photo--tall {
+  .bento__shot--tall {
     flex-shrink: 0;
     width: var(--layout-bento-right-width);
+  }
+
+  /*
+   * Photo hover — from Uiverse.io by MuhammadHasann - https://uiverse.io/MuhammadHasann/proud-vampirebat-28
+   * MIT License, Copyright (c) MuhammadHasann (Muhammad Hasan)
+   * Only the motion of the card: it grows a little and a slanted light stripe runs across it
+   * from right to left (and back on leave); pressed, it also moves down.
+   */
+  .bento__frame::after {
+    content: '';
+    position: absolute;
+    top: var(--bento-shine-top);
+    left: var(--bento-shine-start);
+    width: var(--bento-shine-width);
+    height: var(--bento-shine-height);
+    background: var(--bento-shine-color);
+    box-shadow: var(--bento-shine-glow);
+    transform: rotate(var(--bento-shine-angle));
+    transition: left var(--bento-shine-duration) var(--bento-shine-ease);
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    .bento__shot:hover .bento__frame {
+      transform: scale(var(--bento-shot-scale));
+    }
+    .bento__shot:hover .bento__frame::after {
+      left: var(--bento-shine-end);
+    }
+    .bento__shot:active .bento__frame {
+      transform: scale(var(--bento-shot-scale)) translateY(var(--bento-shot-press));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bento__frame,
+    .bento__frame::after {
+      transition: none;
+    }
+    .bento__shot:hover .bento__frame,
+    .bento__shot:active .bento__frame {
+      transform: none;
+    }
+    .bento__shot:hover .bento__frame::after {
+      left: var(--bento-shine-start);
+    }
   }
 
   /* Left: list tile fills the height above the studio photo */
@@ -154,7 +225,7 @@ const photoWidths = [400, 800, 1200];
     gap: var(--space-8);
     height: var(--layout-bento-image-row-height);
   }
-  .bento__image-row :global(.bento__photo) {
+  .bento__image-row .bento__shot {
     flex: 1;
     min-width: 0;
   }
@@ -207,7 +278,7 @@ const photoWidths = [400, 800, 1200];
     .bento__column--center {
       height: var(--layout-bento-height);
     }
-    .bento__photo--tall {
+    .bento__shot--tall {
       width: 100%;
       height: var(--layout-bento-tall-photo-height-mobile);
     }
@@ -230,14 +301,16 @@ const photoWidths = [400, 800, 1200];
       height: auto;
     }
     .bento__column--left,
-    .bento__photo--tall {
+    .bento__shot--tall {
       width: 100%;
     }
     .bento__list-tile {
       padding: var(--space-32) var(--layout-gutter-mobile);
     }
-    .bento__photo--studio {
+    .bento__shot--studio {
       height: var(--layout-bento-studio-height-mobile);
+    }
+    .bento__photo--studio {
       object-position: var(--photo-position-mobile, 50% 50%);
     }
     .bento__image-row {
@@ -255,7 +328,7 @@ const photoWidths = [400, 800, 1200];
       left: var(--layout-gutter-mobile);
       font-size: var(--text-wordmark-size-mobile);
     }
-    .bento__photo--tall {
+    .bento__shot--tall {
       height: var(--layout-bento-tall-photo-height-mobile);
     }
   }
