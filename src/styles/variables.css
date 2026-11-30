@@ -37,7 +37,7 @@
   --color-text-error: var(--color-rust);
 
   /* ── Font families ───────────────────────────────────────────────────── */
-  --font-heading: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-heading: 'Playfair Display', 'Times New Roman', serif;
   --font-body: 'Syne', 'Helvetica Neue', Arial, sans-serif;
   --font-script: 'Pinyon Script', cursive;
 
@@ -62,7 +62,7 @@
   --radius-full: 0;
 
   /* ── Text styles ─────────────────────────────────────────────────────── */
-  /* Display/XL — Cormorant Garamond SemiBold 120 / 100% / -2% */
+  /* Display/XL — Playfair Display SemiBold 120 / 100% / -2% */
   --text-display-xl-family: var(--font-heading);
   --text-display-xl-weight: 600;
   --text-display-xl-size: 120px;
@@ -71,29 +71,29 @@
 
   /* Display/Fluid — Display/XL that scales with the width of its container.
    * Figma Hero: 128px in 1344 (9.524cqi); enlarged so the title spans the intro row edge to edge
-   * (1256 of 1344). Needs a parent with `container-type: inline-size`. */
-  --text-display-fluid-size: 10.54cqi;
+   * (1256 of 1344; Playfair "The Frame Works" ≈ 9.28em). Needs a parent with `container-type: inline-size`. */
+  --text-display-fluid-size: 10.07cqi;
 
-  /* Display/Mobile — Hero title on mobile (Figma 244:128): Cormorant SemiBold / 90% / -2%,
-   * two lines; "THE FRAME" spans the content edge to edge */
-  --text-display-mobile-size: 19cqi;
+  /* Display/Mobile — Hero title on mobile (Figma 244:128): Playfair SemiBold / 90% / -2%,
+   * two lines; "THE FRAME" (Playfair ≈ 5.55em) spans the content edge to edge */
+  --text-display-mobile-size: 18cqi;
   --text-display-mobile-line-height: 0.9;
 
-  /* Heading/H1 —Cormorant Garamond SemiBold 80 / 105% / -1.5% */
+  /* Heading/H1 —Playfair Display SemiBold 80 / 105% / -1.5% */
   --text-h1-family: var(--font-heading);
   --text-h1-weight: 600;
   --text-h1-size: 80px;
   --text-h1-line-height: 1.05;
   --text-h1-letter-spacing: -0.015em;
 
-  /* Heading/H2 — Cormorant Garamond SemiBold 56 / 110% / -1% */
+  /* Heading/H2 — Playfair Display SemiBold 56 / 110% / -1% */
   --text-h2-family: var(--font-heading);
   --text-h2-weight: 600;
   --text-h2-size: 56px;
   --text-h2-line-height: 1.1;
   --text-h2-letter-spacing: -0.01em;
 
-  /* Heading/H2 Accent — Cormorant Garamond SemiBold Italic 56 / 110% / -1% */
+  /* Heading/H2 Accent — Playfair Display SemiBold Italic 56 / 110% / -1% */
   --text-h2-accent-family: var(--font-heading);
   --text-h2-accent-weight: 600;
   --text-h2-accent-style: italic;
@@ -101,11 +101,11 @@
   --text-h2-accent-line-height: 1.1;
   --text-h2-accent-letter-spacing: -0.01em;
 
-  /* Heading/H3 — Cormorant Garamond SemiBold 36 / 115% / -0.5% */
+  /* Heading/H3 — Playfair Display SemiBold 36 / 115% / -0.5% */
   --text-h3-family: var(--font-heading);
   --text-h3-weight: 600;
   --text-h3-size: 36px;
-  --text-stat-label-fluid: 23cqw; /* Stat Card label: "Experience" fits the narrow card at 769–860 */
+  --text-stat-label-fluid: 20cqw; /* Stat Card label: "Experience" (Playfair ≈ 4.9em) fits the narrow card at 769–860 */
   --text-h3-line-height: 1.15;
   --text-h3-letter-spacing: -0.005em;
 
@@ -140,7 +140,7 @@
   --text-service-title-line-height: 0.9;
   --text-service-title-letter-spacing: -0.03em;
 
-  /* Price — Service Row price (no text style in Figma): Cormorant SemiBold 20 / 120% */
+  /* Price — Service Row price (no text style in Figma): Playfair SemiBold 20 / 120% */
   --text-price-family: var(--font-heading);
   --text-price-weight: 600;
   --text-price-size: 20px;
@@ -167,7 +167,7 @@
   --text-headline-line-height: 0.86;
   --text-headline-letter-spacing: -0.02em;
 
-  /* Phone — Contact phone number (no text style in Figma): Cormorant SemiBold 28 / 115% / -0.5% */
+  /* Phone — Contact phone number (no text style in Figma): Playfair SemiBold 28 / 115% / -0.5% */
   --text-phone-family: var(--font-heading);
   --text-phone-weight: 600;
   --text-phone-size: 28px;
@@ -175,7 +175,7 @@
   --text-phone-letter-spacing: -0.005em;
 
   /* Logo — oversized "FRAME WORKS" in the Footer (no text style in Figma):
-   * Cormorant SemiBold 172 on desktop (one line, line height 100%) /
+   * Playfair SemiBold 172 on desktop (one line, line height 100%) /
    * 89 on mobile (two lines, line height 90%), letter spacing -2% */
   --text-logo-family: var(--font-heading);
   --text-logo-weight: 600;
@@ -185,13 +185,13 @@
   --text-logo-line-height-mobile: 0.9;
   --text-logo-letter-spacing: -0.02em;
   /* Narrower than ~1440 the logo shrinks with the screen so it always fits:
-   * desktop one line ≈ 6.84em + 96 frame padding inside 80 gutters → (100cqw − 256px) / 6.84;
-   * mobile "WORKS" ≈ 3.4em + 40 frame padding inside 20 gutters → (100cqw − 80px) / 3.4 */
-  --text-logo-size-fluid: calc((100cqw - 256px) / 6.84);
-  --text-logo-size-fluid-mobile: calc((100cqw - 80px) / 3.4);
+   * desktop one line ≈ 7.06em + 96 frame padding inside 80 gutters → (100cqw − 256px) / 7.06;
+   * mobile "WORKS" ≈ 3.55em + 40 frame padding inside 20 gutters → (100cqw − 80px) / 3.55 */
+  --text-logo-size-fluid: calc((100cqw - 256px) / 7.06);
+  --text-logo-size-fluid-mobile: calc((100cqw - 80px) / 3.55);
 
   /* Brand caps — "THE FRAME WORKS" in the mobile popup bar (no text style in Figma):
-   * Label/Caps set in Cormorant SemiBold — 13 / 120% / 8% / uppercase */
+   * Label/Caps set in Playfair SemiBold — 13 / 120% / 8% / uppercase */
   --text-brand-caps-family: var(--font-heading);
 
   /* Menu link — full-screen menu links (no text style in Figma): Syne SemiBold 56 / 110% / -1% */
